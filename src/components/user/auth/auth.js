@@ -1,0 +1,50 @@
+import { createContext, useContext, useEffect, useState } from "react";
+
+const AuthContext = createContext(null);
+
+export const AuthProvider = ({ children }) => {
+
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    const login = (user) => {
+        setUser(user);
+    }
+
+    const logout = () => {
+        setUser(null);
+        localStorage.removeItem("darkMode");
+    };
+
+    useEffect(() => {
+        const checkUser = async () => {
+            try {
+                const res = await fetch('http://localhost:4000/user/check-user', {
+                    credentials: "include",
+                });
+                const data = await res.json();
+
+                if (data.status === "Success") {
+                    setUser(data.user);
+                } else {
+                    setUser(null);
+                }
+            } catch (err) {
+                setUser(null);
+            } finally {
+                setLoading(false);
+            }
+        };
+        checkUser();
+    }, []);
+
+    return (
+        <AuthContext.Provider value={{ user, loading, login, logout }}>
+            {children}
+        </AuthContext.Provider>
+    )
+}
+
+export const useAuth = () => {
+    return useContext(AuthContext);
+}

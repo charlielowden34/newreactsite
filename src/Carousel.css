@@ -1,0 +1,151 @@
+.slick-slide {
+    position: relative;
+}
+
+.slick-slide>div>div {
+    position: relative;
+}
+
+/* .slick-slide>div>div:not(.center .slick-slide > div > div)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: rgba(41, 83, 103, 100%);
+} */
+
+.slick-prev,
+.slick-next {
+    z-index: 1;
+    width: auto;
+    height: auto;
+}
+
+.slick-prev:before,
+.slick-next:before {
+    font-size: 32px;
+    text-shadow: 0 0 5px darkgrey;
+}
+
+.captiontext h2:not(body.dark-mode .captiontext h2) {
+    text-shadow: 0 0 3px rgb(19, 19, 20, 100%);
+}
+
+.homeBanner .slick-dots {
+    z-index: 1;
+    bottom: 0;
+}
+
+.slick-dots path {
+    filter: drop-shadow(0px 0px 60px #0b0b0b);
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.slick-dots .slick-active path {
+    fill: #f9f9f9;
+    opacity: 0.9;
+}
+
+.slick-dots li button:before,
+.slick-dots li.slick-active button:before {
+    color: #f9f9f9;
+}
+
+.center .slick-list {
+    overflow: visible;
+}
+
+/* .center .slick-slide .revcontent,
+.revcontent {
+    background-color: #272b36;
+    transition: all ease-in-out 0.5s;
+} */
+
+.center .slick-center .revcontent {
+    position: relative;
+    transform: scale(1.1);
+    border-radius: 0.375rem;
+    z-index: 1;
+}
+
+.center .slick-slide .revcontent:not(.center .slick-center .revcontent) {
+    opacity: 0.6;
+}
+
+.center .slick-slide .revcontent button {
+    transform: scale(0);
+    transition: transform 0.5s ease-in-out;
+}
+
+&& .center .slick-center .revcontent button {
+    transform: scale(1);
+}
+
+.center .slick-dots {
+    position: relative;
+}
+
+/*====================================================================Start Responsive====================================================================*/
+@media only screen and (min-width: 1024px) {}
+
+@media only screen and (min-width: 768px) {
+    body.dark-mode .homeBanner .caption:before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        opacity: .3;
+    }
+
+    body.dark-mode .captiontext h2,
+    body.dark-mode .captiontext h2 span,
+    body.dark-mode .captiontext p {
+        color: rgb(19, 19, 20, 100%) !important;
+    }
+}
+
+@media only screen and (max-width: 767.98px) {
+    body.dark-mode .captiontext h2 {
+        text-shadow: 0 0 3px rgb(19, 19, 20, 100%);
+    }
+
+    body.dark-mode .homeBanner .slick-slide .caption .captiontext {
+        height: 100%;
+        align-content: flex-end;
+        top: 0;
+        transform: translateY(0%);
+    }
+
+    .slick-slide .caption .captiontext::before {
+        position: absolute;
+        content: '';
+        width: 100%;
+        height: 100%;
+        top: 0;
+        background-color: rgb(19, 19, 20, 30%);
+        z-index: -1;
+    }
+}
+
+@media only screen and (max-width: 576px) {
+    .homeBanner .slick-slider {
+        height: 100vh;
+    }
+}
+
+@media only screen and (min-width: 320px) {
+    .slick-prev {
+        left: 1%;
+    }
+
+    .slick-next {
+        right: 1%;
+    }
+
+
+}
+
+/*====================================================================End Responsive====================================================================*/
