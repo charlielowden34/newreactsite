@@ -203,8 +203,8 @@ function App() {
 
   useEffect(() => {
     if (
-      !sessionStorage.getItem(SESSION_KEY) &&
-      !EXCLUDED_ROUTES.includes(location.pathname)
+      !EXCLUDED_ROUTES.includes(location.pathname) &&
+      !sessionStorage.getItem(SESSION_KEY)
     ) {
       setModalOpen(true);
       document.documentElement.setAttribute("modal", "open");

@@ -85,14 +85,14 @@ const Header = () => {
                   >
                     <FontAwesomeIcon icon={faCircleUser} size='2xl' className='mr-2' />
                     <FontAwesomeIcon icon={faChevronDown} />
-                    <ul className='fixed opacity-0 collapse text-left max-w-64 w-full bg-[#f0f3f5] p-4 mt-2 right-6 rounded-xl shadow-lg duration-300 group-hover:opacity-[1] group-hover:visible group-focus-within:opacity-[1] group-focus-within:visible'>
-                      <li className='relative overflow-hidden font-bold text-[#272b36] before:opacity-0 hover:before:opacity-[1] hover:before:bg-gradient-to-r hover:before:from-blue-600 hover:before:to-blue-500 hover:text-[#e0eefe] rounded-lg'>
-                        <Link to={'/my-account'} className='block px-2 py-4 border-b-2 border-slate-300'>
+                    <ul className='fixed opacity-0 collapse text-left max-w-64 w-full bg-[#f0f3f5] p-4 mt-2 right-6 rounded-xl shadow-lg duration-300 group-hover:opacity-[1] group-hover:visible'>
+                      <li className='relative overflow-hidden font-bold text-[#272b36] before:opacity-0 hover:before:opacity-[1] hover:before:bg-gradient-to-r hover:before:from-blue-600 hover:before:to-blue-500 hover:text-[#e0eefe] [.page-my-account_&]:before:opacity-[1] [.page-my-account_&]:before:bg-gradient-to-r [.page-my-account_&]:before:from-blue-600 [.page-my-account_&]:before:to-blue-500 [.page-my-account_&]:text-[#e0eefe] rounded-lg'>
+                        <Link to={'/my-account'} className='block px-2 py-4 border-b-2 border-slate-300 [.page-my-account_&]:pointer-events-none'>
                           <FontAwesomeIcon icon={faUser} size='xl' className='mr-2' />Dashboard</Link></li>
                       <li className='relative overflow-hidden font-bold text-[#272b36] before:opacity-0 hover:before:opacity-[1] hover:before:bg-gradient-to-r hover:before:from-blue-600 hover:before:to-blue-500 hover:text-[#e0eefe] rounded-lg'>
                         <Link onClick={onLogout} to={'/#logout'} className='block px-2 py-4'>
                           <FontAwesomeIcon icon={faSignOutAlt} size='xl' className='mr-2' />Logout</Link></li>
-                      <li className='relative overflow-hidden font-bold px-2 py-4 text-[#272b36] cursor-context-menu before:opacity-0 hover:before:opacity-[1] hover:before:bg-gradient-to-r hover:before:from-blue-600 hover:before:to-blue-500 hover:text-[#e0eefe] rounded-lg'>
+                      <li className='relative overflow-hidden font-bold px-2 py-4 text-[#272b36] before:opacity-0 hover:before:opacity-[1] hover:before:bg-gradient-to-r hover:before:from-blue-600 hover:before:to-blue-500 hover:text-[#e0eefe] rounded-lg'>
                         <FontAwesomeIcon icon={dark ? faMoon : faSun} size='xl' className='mr-2' />
                         Theme
                         <label className="switch inline-block justify-items-center ml-2 cursor-pointer" htmlFor="theme">

@@ -237,17 +237,17 @@ export const AboutContent = () => {
           <h1 className="text-center text-3xl font-bold">
             <span>What is</span> Lorem Ipsum?
           </h1>
-          <div className="aboutintro overflow-hidden mb-4 bg-gradient-to-tl from-sky-200 to-sky-50 rounded-xl shadow-lg lg:flex lg:items-center">
+          <div className="aboutintro flex flex-wrap gap-8 overflow-hidden mb-4 bg-gradient-to-tl from-sky-200 to-sky-50 rounded-xl shadow-lg md:flex-nowrap lg:items-center">
             <animated.div
-              className="aboutimg block max-w-96 w-full m-auto sm:w-1/2 sm:float-left lg:basis-1/2"
+              className="aboutimg w-full md:grow md:basis-1/2"
               ref={ref}
               style={{
                 ...inView,
               }}
             >
-              <SimpleParallax scale={1.4} overflow={1}>
+              <SimpleParallax scale={1.4} overflow={0}>
                 <img
-                  className="object-cover aspect-square"
+                  className="object-cover w-full h-80 md:h-96 lg:h-80"
                   loading="lazy"
                   src={aboutimg}
                   alt="About section image"
@@ -255,7 +255,7 @@ export const AboutContent = () => {
               </SimpleParallax>
             </animated.div>
             <animated.div
-              className="intro-content px-2 text-center sm:text-left sm:pt-8 lg:basis-1/2 lg:pt-0"
+              className="intro-content px-2 text-center md:grow md:basis-1/2 md:pt-4 md:text-left"
               ref={ref2}
               style={{
                 ...inView2,
