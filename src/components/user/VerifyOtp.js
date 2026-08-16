@@ -23,7 +23,7 @@ const VerifyOtp = () => {
       return;
     }
 
-    fetch(`http://localhost:4000/user/signup/verify-info?token=${token}`)
+    fetch(`https://user-server-nzts.onrender.com/user/signup/verify-info?token=${token}`)
       .then((res) => res.json())
       .then((result) => {
         if (result.status === "Success") {
@@ -66,7 +66,7 @@ const VerifyOtp = () => {
     setSubmitting(true);
     setError("");
     try {
-      const res = await fetch("http://localhost:4000/user/signup/verify-otp", {
+      const res = await fetch("https://user-server-nzts.onrender.com/user/signup/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, otp }),
@@ -90,7 +90,7 @@ const VerifyOtp = () => {
     if (resendCooldown > 0) return;
     setError("");
     try {
-      const res = await fetch("http://localhost:4000/user/signup/resend-otp", {
+      const res = await fetch("https://user-server-nzts.onrender.com/user/signup/resend-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token }),
