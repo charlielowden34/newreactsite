@@ -62,13 +62,13 @@ const Header = () => {
           <header className="App-header flex justify-between items-center bg-[#e0eefe] fixed w-full z-40 transition-[all_0.3s_ease-in-out] shadow-lg lg:max-w-[95vw] lg:px-6 lg:left-1/2 lg:top-4 lg:translate-x-[-50%] lg:rounded-full">
             <div id='logo'>
               <Link to={'/'} title='Home' className='flex items-center'>
-                <animated.img /* style={{ ...rotateInf }} */ loading="lazy" height="96" width="96" src={logo} className="App-logo p-2" alt="logo"></animated.img>
+                <animated.img /* style={{ ...rotateInf }} */ loading="lazy" height="96" width="96" src={logo} className="App-logo p-2 duration-300 max-lg:[.page-home.scrolled_&]:w-16" alt="logo"></animated.img>
                 <div className='text-left text-md lg:text-2xl'>
                   <span className='font-bold text-[#008b8b] hue-rotate-[45deg]'>N</span>ew<span className='font-bold text-[#008b8b] hue-rotate-[45deg]'> R</span>eact<br/><span className='font-bold text-[#008b8b] hue-rotate-[45deg]'>S</span>ite
                 </div>
               </Link>
             </div>
-            <div className='menu relative max-lg:flex-1 max-lg:justify-items-end'>
+            <div className='menu relative max-lg:grow-0 max-lg:justify-items-end'>
               <Menu />
             </div>
             {isMobile ? null :

@@ -2,7 +2,7 @@ import aboutimg from "../components/images/pexels-thisisengineering-3861951.webp
 import SimpleParallax from "simple-parallax-js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { fa1, fa2, fa3, fa4 } from "@fortawesome/free-solid-svg-icons";
-import { animated, useInView, useSpring } from "@react-spring/web";
+import { animated, config, useInView, useSpring } from "@react-spring/web";
 import { useState, useEffect, useRef } from "react";
 import { Modal, ModalCta } from "../components/popups/Ctapop";
 import { Link, useLocation } from "react-router-dom";
@@ -81,7 +81,7 @@ const icons = [
 const AnimatedIcon = ({ title, icon, content /* entryIndexRef */ }) => {
   const [ref, inView] = useInView({
     once: true,
-    rootMargin: "0% 0px",
+    rootMargin: "-30% 0px",
   });
 
   /* const localIndex = useRef(null); */
@@ -89,6 +89,10 @@ const AnimatedIcon = ({ title, icon, content /* entryIndexRef */ }) => {
   const styles /* api */ = useSpring({
     opacity: inView ? 1 : 0,
     y: inView ? 0 : 100,
+    config: {
+      tension: 300,
+      friction: 60,
+    },
   });
 
   /* useEffect(() => {
@@ -151,12 +155,12 @@ export const AboutContent = () => {
       },
       config: {
         tension: 300,
-        friction: 30,
+        friction: 60,
       },
     }),
     {
       once: true,
-      rootMargin: "-30% 0%",
+      rootMargin: "-50% 0%",
     },
   );
 
@@ -170,10 +174,14 @@ export const AboutContent = () => {
         opacity: 1,
         x: 0,
       },
+      config: {
+        tension: 300,
+        friction: 60,
+      },
     }),
     {
       once: true,
-      rootMargin: "-30% 0%",
+      rootMargin: "-50% 0%",
     },
   );
 

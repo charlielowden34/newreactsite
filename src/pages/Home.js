@@ -78,7 +78,7 @@ export const Carousel = () => {
                             alt={alt}
                             className='w-full h-[60vh] object-cover object-[80%] sm:object-[right] sm:h-[calc(100vh-6rem)] md:object-[50%] lg:h-[100vh] lg:object-top' loading="lazy" />
                         <div className='caption absolute text-[#f9f9f9] top-0 w-full h-full'>
-                            <div className='captiontext relative bg-[rgb(224_238_254_/_70%)] top-3/4 -translate-y-1/2 p-4 rounded-xl md:w-1/2 md:left-16 md:top-1/2 md:max-w-1/2'>
+                            <div className='captiontext relative mx-[1%] bg-[rgb(224_238_254_/_70%)] top-[65%] -translate-y-1/2 p-4 rounded-xl sm:top-3/4 md:w-1/2 md:left-16 md:top-1/2 md:max-w-1/2 md:mx-0'>
                                 {caption}
                                 {isMoble ? null : cTA}
                             </div>

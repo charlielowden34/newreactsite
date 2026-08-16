@@ -1,32 +1,32 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400&family=Quicksand:wght@700&display=swap');
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400&family=Quicksand:wght@700&display=swap");
 
 /*--------------------------------------------Light CSS--------------------------------------------*/
 /* width */
 ::-webkit-scrollbar {
-    width: 6px;
+  width: 6px;
 }
 
 /* Track */
 ::-webkit-scrollbar-track {
-    background: #272b36;
+  background: #272b36;
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background: #888;
-    border-radius: 15px;
+  background: #888;
+  border-radius: 15px;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-    background: #555;
+  background: #555;
 }
 
 .App {
-    text-align: center;
+  text-align: center;
 }
 
 /* .App-header {
@@ -36,21 +36,21 @@
 html.modal-open,
 html[modal="open"],
 html.lg-on {
-    overflow: hidden;
+  overflow: hidden;
 }
 
 body {
-    font-family: 'Poppins', system-ui;
-    overflow-x: hidden;
-    letter-spacing: 0.0375em;
+  font-family: "Poppins", system-ui;
+  overflow-x: hidden;
+  letter-spacing: 0.0375em;
 }
 
-.bodyparallax>div {
-    height: 100%;
+.bodyparallax > div {
+  height: 100%;
 }
 
-.bodyparallax>div>img {
-    filter: invert(70%) brightness(200%) opacity(0.7);
+.bodyparallax > div > img {
+  filter: invert(70%) brightness(200%) opacity(0.7);
 }
 
 h1,
@@ -58,89 +58,98 @@ h2,
 h3,
 h4,
 button {
-    font-family: 'Quicksand', system-ui;
-    color: #272b36;
+  font-family: "Quicksand", system-ui;
+  color: #272b36;
 }
 
 h1,
 h2 {
-    margin: 1em 0;
-    clear: both;
+  margin: 1em 0;
+  clear: both;
 }
 
-h1>span,
-h2>span {
-    color: #008b8b;
-    filter: hue-rotate(45deg);
+h1 > span,
+h2 > span {
+  color: #008b8b;
+  filter: hue-rotate(45deg);
 }
 
 p {
-    color: #272b36;
-    padding-bottom: 0.7em;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+  color: #272b36;
+  padding-bottom: 0.7em;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
+
+/* a:hover {
+  filter: brightness(1.5);
+  transition: ease-in-out 0.3s filter;
+} */
 
 input,
 textarea,
 select {
-    background-color: #e0eefe;
+  background-color: #e0eefe;
 }
 
 input::placeholder,
 textarea::placeholder,
 select::placeholder {
-    color: rgb(19, 19, 20, 70%);
+  color: rgb(19, 19, 20, 70%);
+  opacity: 0.5;
 }
 
 label,
 input,
 select,
 textarea {
-    color: #272b36;
-    font-size: 0.876rem;
+  color: #272b36;
+  font-size: 0.876rem;
 }
 
 input:autofill {
-    transition: all 600000s;
+  transition: all 600000s;
 }
 
 :disabled {
-    opacity: 0.7;
+  opacity: 0.7;
 }
 
-.react-datepicker__input-container .react-datepicker__calendar-icon:not(.react-datepicker__input-container .fa-calendar) {
-    display: none;
+.react-datepicker__input-container
+  .react-datepicker__calendar-icon:not(
+    .react-datepicker__input-container .fa-calendar
+  ) {
+  display: none;
 }
 
-button:hover:not(.mobile button, .slick-arrow) {
-    filter: brightness(1.5);
-    transition: ease-in-out 0.3s filter;
+button:hover:not(.mobile button, .slick-arrow, button:disabled:hover) {
+  filter: brightness(1.5);
+  transition: ease-in-out 0.3s filter;
 }
 
 .mobile button:active {
-    opacity: 1;
-    filter: brightness(1.5);
+  opacity: 1;
+  filter: brightness(1.5);
 }
 
 button.scrollToTop:hover span {
-    display: block;
+  display: block;
 }
 
 .button {
-    display: inline-block;
-    margin-right: 0.5em;
+  display: inline-block;
+  margin-right: 0.5em;
 }
 
 img,
 video {
-    pointer-events: none;
+  pointer-events: none;
 }
 
 .scrolled header {
-    max-width: 100%;
-    top: 0;
-    border-radius: 0;
+  max-width: 100%;
+  top: 0;
+  border-radius: 0;
 }
 
 /* body.page-home.scrolled header {
@@ -149,27 +158,27 @@ video {
 
 /*--------------------------------------------Light CSS end--------------------------------------------*/
 /*--------------------------------------------Dark CSS--------------------------------------------*/
-input#theme[value="on"]+span {
-    background-color: #00d0d0;
+input#theme[value="on"] + span {
+  background-color: #00d0d0;
 }
 
-input#theme+span {
-    background-color: rgb(194 207 214 / 50%);
+input#theme + span {
+  background-color: rgb(194 207 214 / 50%);
 }
 
-input#theme+span::before {
-    content: "";
-    position: absolute;
-    width: 50%;
-    height: 100%;
-    background-color: #f0f3f5;
-    border-radius: 50%;
-    left: 0;
-    transform: translateX(0%);
+input#theme + span::before {
+  content: "";
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background-color: #f0f3f5;
+  border-radius: 50%;
+  left: 0;
+  transform: translateX(0%);
 }
 
-input#theme[value="on"]+span::before {
-    transform: translateX(100%);
+input#theme[value="on"] + span::before {
+  transform: translateX(100%);
 }
 
 body.dark-mode,
@@ -178,11 +187,11 @@ body.dark-mode header .menu .mainmenu li.parent .submenu,
 body.dark-mode section.gallery-section img,
 body.dark-mode .gallery-page-section .slick-slider .slick-slide img,
 body.dark-mode #footer section.footercopy {
-    background-color: rgb(19, 19, 20, 100%);
+  background-color: rgb(19, 19, 20, 100%);
 }
 
-body.dark-mode .account>li:last-child {
-    background: rgb(19, 19, 20, 100%);
+body.dark-mode .account > li:last-child {
+  background: rgb(19, 19, 20, 100%);
 }
 
 /* body.dark-mode .slick-slide>div>div:not(.center .slick-slide > div > div)::before {
@@ -201,32 +210,33 @@ body.dark-mode header .menu .mainmenu li a,
 body.dark-mode header .menu .mainmenu li.parent,
 body.dark-mode header .account li ul li,
 body.dark-mode header .account li ul li a,
-body.dark-mode .account li:last-child ul>div>svg,
+body.dark-mode .account li:last-child ul > div > svg,
 body.dark-mode label,
 body.dark-mode span.react-datepicker__month-read-view--selected-month,
 body.dark-mode .react-datepicker__year-read-view--selected-year,
 body.dark-mode .react-datepicker__day-name,
 body.dark-mode .react-datepicker__day,
 body.dark-mode #footer section.footer .container * {
-    color: #e0eefe;
-    filter: none;
+  color: #e0eefe;
+  filter: none;
 }
 
 body.dark-mode #footer section.footer .social span {
-    border-color: #e0eefe;
+  border-color: #e0eefe;
 }
 
-body.dark-mode .react-datepicker__day:hover:not(.react-datepicker__day--disabled:hover),
+body.dark-mode
+  .react-datepicker__day:hover:not(.react-datepicker__day--disabled:hover),
 body.dark-mode .react-datepicker__day--keyboard-selected {
-    color: #272b36;
+  color: #272b36;
 }
 
 body.dark-mode .react-datepicker__day--keyboard-selected:hover {
-    color: #f0f3f5 !important;
+  color: #f0f3f5 !important;
 }
 
 .react-datepicker__day--disabled {
-    opacity: 0.5;
+  opacity: 0.5;
 }
 
 body.dark-mode header .account li ul,
@@ -234,7 +244,7 @@ body.dark-mode .about-content .about-icons .icon-content,
 body.dark-mode .account .account-tabs,
 body.dark-mode .react-datepicker,
 body.dark-mode .react-datepicker__header {
-    background-color: #272b36;
+  background-color: #272b36;
 }
 
 body.dark-mode .aboutintro,
@@ -242,11 +252,11 @@ body.dark-mode section.gallery-section,
 body.dark-mode #footer section.footer,
 body.dark-mode #welcomeModal .modal,
 body.dark-mode .modal-content {
-    background: #272b36 !important;
+  background: #272b36 !important;
 }
 
 body.dark-mode .modal-content a {
-    color: rgb(14, 165, 233, 1);
+  color: rgb(14, 165, 233, 1);
 }
 
 /*--------------------------------------------Dark CSS end--------------------------------------------*/
@@ -254,70 +264,74 @@ body.dark-mode .modal-content a {
 
 /*--------------------------------------------End Banner Slick--------------------------------------------*/
 /*--------------------------------------------Start Products Categories--------------------------------------------*/
-.categories-list>li>a,
-.sub-categories>li>a,
-.products>li>a {
-    display: block;
-    border: 3px solid #a4a4a4;
+.categories-list > li > a,
+.sub-categories > li > a,
+.products > li > a {
+  display: block;
+  border: 3px solid #a4a4a4;
 }
 
 /*--------------------------------------------End Products Categories--------------------------------------------*/
 #main:not(.page-home #main) {
-    min-height: calc(100vh - 82px);
-    padding-top: 124px;
+  min-height: calc(100vh - 82px);
+  padding-top: 124px;
 }
 
 .page-user\/login #main,
-.page-user\/signup #main {
-    min-height: 100vh !important;
+.page-user\/signup #main,
+.page-user\/verify #main {
+  min-height: 100vh !important;
 }
 
 /* .page-home header:not(.menu-active header, body.scrolled header) {
     background-color: #e0eefe;
 } */
 
-.menu .mainmenu>li.group>a:not(.menu .mainmenu>li.parent.group>a)::before,
-header .account>ul>li>ul>li::before,
-#footer section.footer .useful-lnks ul>li>a::before,
-#footer section.footer .comms ul>li>a::before,
-#footer section.footer .comms ul>li>a>span::before,
-#footer section.footer .social ul>li>a::before {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    transition-duration: 300ms;
+.menu
+  .mainmenu
+  > li.group
+  > a:not(.menu .mainmenu > li.parent.group > a)::before,
+header .account > ul > li > ul > li::before,
+#footer section.footer .useful-lnks ul > li > a::before,
+#footer section.footer .comms ul > li > a::before,
+#footer section.footer .comms ul > li > a > span::before,
+#footer section.footer .social ul > li > a::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transition-duration: 300ms;
 }
 
 .container {
-    padding: 0 15px;
-    margin: 0 auto;
+  padding: 0 15px;
+  margin: 0 auto;
 }
 
-.skeleton-loading>.skeleton-row>.skeleton-circle,
-.skeleton-loading>.skeleton-row>.skeleton-text {
-    position: relative;
-    background-color: #f7f7f7;
-    border-radius: 0.25em;
+.skeleton-loading > .skeleton-row > .skeleton-circle,
+.skeleton-loading > .skeleton-row > .skeleton-text {
+  position: relative;
+  background-color: #f7f7f7;
+  border-radius: 0.25em;
 }
 
-.skeleton-loading>.skeleton-row>.skeleton-circle {
-    min-height: 5em;
+.skeleton-loading > .skeleton-row > .skeleton-circle {
+  min-height: 5em;
 }
 
-.skeleton-loading>.skeleton-row>.skeleton-text {
-    min-height: 2.5em;
+.skeleton-loading > .skeleton-row > .skeleton-text {
+  min-height: 2.5em;
 }
 
-.skeleton-row>div::before {
-    animation: skeleton-loading infinite 1s linear alternate;
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 0.25em;
+.skeleton-row > div::before {
+  animation: skeleton-loading infinite 1s linear alternate;
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.25em;
 }
 
 /*--------------------------------------------Start About--------------------------------------------*/
@@ -325,28 +339,28 @@ header .account>ul>li>ul>li::before,
 /*--------------------------------------------End About--------------------------------------------*/
 /*--------------------------------------------Start Gallery--------------------------------------------*/
 .lg-container .lg-backdrop {
-    background-color: rgb(0 0 0 / .9);
+  background-color: rgb(0 0 0 / 0.9);
 }
 .lg-container .lg-zoomed {
-    overflow: auto;
+  overflow: auto;
 }
 /*--------------------------------------------End Gallery--------------------------------------------*/
 /*--------------------------------------------Start Testimonials--------------------------------------------*/
 .testimonials .revcontent {
-    border-radius: 0.375rem;
+  border-radius: 0.375rem;
 }
 
 /*--------------------------------------------End Testimonials--------------------------------------------*/
 
 /*--------------------------------------------Start Animations--------------------------------------------*/
 @keyframes skeleton-loading {
-    0% {
-        background-color: #c2cfd6;
-    }
+  0% {
+    background-color: #c2cfd6;
+  }
 
-    100% {
-        background-color: #f0f3f5;
-    }
+  100% {
+    background-color: #f0f3f5;
+  }
 }
 
 /*--------------------------------------------End Animations--------------------------------------------*/

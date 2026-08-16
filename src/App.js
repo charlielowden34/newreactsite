@@ -23,6 +23,7 @@ import { BasicRoute } from "./components/BasicRoute";
 import { ThemeProvider } from "./components/DarkMode";
 import BodyParallax from "./components/BodyParallax";
 import { Modal } from "./components/popups/Modalpop";
+import VerifyOtp from "./components/user/VerifyOtp";
 
 // Add page class to Body
 const usePageClass = () => {
@@ -174,12 +175,10 @@ const ScrollToTopButton = () => {
 };
 
 const SESSION_KEY = "welcomeModalClosed";
-const EXCLUDED_ROUTES = ["/user/login", "/user/signup"];
 
 // APP //
 function App() {
-  const location = useLocation();
-  const [isModalOpen, setModalOpen] = useState(false);
+  const [isModalOpen, setModalOpen] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -201,15 +200,6 @@ function App() {
     };
   }, []);
 
-  useEffect(() => {
-    if (
-      !EXCLUDED_ROUTES.includes(location.pathname) &&
-      !sessionStorage.getItem(SESSION_KEY)
-    ) {
-      setModalOpen(true);
-      document.documentElement.setAttribute("modal", "open");
-    }
-  }, [location.pathname]);
   const closemodal = () => {
     sessionStorage.setItem(SESSION_KEY, "true");
     setModalOpen(false);
@@ -238,6 +228,15 @@ function App() {
             element={
               <BasicRoute>
                 <Signup />
+              </BasicRoute>
+            }
+          />
+          <Route
+            path="/user/verify"
+            element={
+              <BasicRoute>
+                {" "}
+                <VerifyOtp />
               </BasicRoute>
             }
           />

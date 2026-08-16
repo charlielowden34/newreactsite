@@ -112,11 +112,15 @@
         text-shadow: 0 0 3px rgb(19, 19, 20, 100%);
     }
 
-    body.dark-mode .homeBanner .slick-slide .caption .captiontext {
+    /* body.dark-mode .homeBanner .slick-slide .caption .captiontext {
         height: 100%;
         align-content: flex-end;
         top: 0;
         transform: translateY(0%);
+    } */
+
+    body.dark-mode .slick-slide .caption .captiontext::before {
+        background-color: rgb(19, 19, 20, 60%);
     }
 
     .slick-slide .caption .captiontext::before {
@@ -125,6 +129,7 @@
         width: 100%;
         height: 100%;
         top: 0;
+        left: 0;
         background-color: rgb(19, 19, 20, 30%);
         z-index: -1;
     }
