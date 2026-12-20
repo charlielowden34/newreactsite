@@ -16,7 +16,10 @@ import { AuthRoute } from "./components/AuthRoute";
 import { BasicRoute } from "./components/BasicRoute";
 import { ThemeProvider } from "./components/DarkMode";
 import BodyParallax from "./components/BodyParallax";
-import { Modal } from "./components/popups/Modalpop";
+import {
+  Modal,
+  WELCOME_MODAL_STORAGE_KEY,
+} from "./components/popups/Modalpop";
 
 // Non-home routes are split into their own chunks so the homepage entry
 // bundle does not ship auth, datepicker, slick carousel or masonry code.
@@ -177,8 +180,6 @@ const ScrollToTopButton = () => {
   );
 };
 
-const SESSION_KEY = "welcomeModalClosed";
-
 // APP //
 function App() {
   const [isModalOpen, setModalOpen] = useState(true);
@@ -204,7 +205,7 @@ function App() {
   }, []);
 
   const closemodal = () => {
-    sessionStorage.setItem(SESSION_KEY, "true");
+    localStorage.setItem(WELCOME_MODAL_STORAGE_KEY, "true");
     setModalOpen(false);
     document.documentElement.removeAttribute("modal");
   };

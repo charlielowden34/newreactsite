@@ -12,7 +12,9 @@ const VerifyOtp = () => {
   const [maskedEmail, setMaskedEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [resending, setResending] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(null);
   const [resendCooldown, setResendCooldown] = useState(0);
   const timerRef = useRef(null);
@@ -82,13 +84,15 @@ const VerifyOtp = () => {
         credentials: "include",
       });
       const result = await res.json();
-      if (result.status === "Success") {
-        navigate("/user/login");
+      if (res.ok !== false && result.status === "Success") {
+        navigate("/user/login", {
+          replace: true,
+          state: { notice: "Email verified. You can log in now." },
+        });
       } else {
-        setError(result.message);
+        setError(result.message || "We couldn't verify that code. Try again.");
       }
     } catch (err) {
-      console.log(err);
       setError("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
@@ -96,8 +100,10 @@ const VerifyOtp = () => {
   };
 
   const onResend = async () => {
-    if (resendCooldown > 0) return;
+    if (resendCooldown > 0 || resending) return;
     setError("");
+    setNotice("");
+    setResending(true);
     try {
       const res = await fetch(`${API_BASE_URL}/user/signup/resend-otp`, {
         method: "POST",
@@ -106,14 +112,17 @@ const VerifyOtp = () => {
         credentials: "include",
       });
       const result = await res.json();
-      if (result.status === "Success") {
+      if (res.ok !== false && result.status === "Success") {
         startCountdown(new Date(result.expiresAt));
         setResendCooldown(30); // basic client-side throttle so they can't spam the button
+        setNotice("A new code has been sent.");
       } else {
-        setError(result.message);
+        setError(result.message || "We couldn't resend the code. Try again.");
       }
     } catch (err) {
-      console.log(err);
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setResending(false);
     }
   };
 
@@ -164,12 +173,19 @@ const VerifyOtp = () => {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                 placeholder="123456"
+                autoComplete="one-time-code"
                 autoFocus
               />
             </div>
 
+            {notice && (
+              <p className="form-status is-success" role="status">
+                {notice}
+              </p>
+            )}
+
             {error && (
-              <p className="form-error" role="alert">
+              <p className="form-status is-error" role="alert">
                 {error}
               </p>
             )}
@@ -185,10 +201,12 @@ const VerifyOtp = () => {
             <button
               type="button"
               onClick={onResend}
-              disabled={resendCooldown > 0}
+              disabled={resendCooldown > 0 || resending}
               className="btn btn-secondary btn-full"
             >
-              {resendCooldown > 0
+              {resending
+                ? "Sending..."
+                : resendCooldown > 0
                 ? `Resend code (${resendCooldown}s)`
                 : "Resend code"}
             </button>
@@ -198,16 +216,17 @@ const VerifyOtp = () => {
 
       {(expired || (error && !maskedEmail)) && (
         <div className="auth-form">
-          <p className="form-error" role="alert">
+          <p className="form-status is-error" role="alert">
             {expired ? "This code has expired." : error}
           </p>
           {expired && (
             <button
               type="button"
               onClick={onResend}
+              disabled={resending}
               className="btn btn-primary btn-full"
             >
-              Send a new code
+              {resending ? "Sending..." : "Send a new code"}
             </button>
           )}
         </div>

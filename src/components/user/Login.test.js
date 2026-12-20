@@ -17,7 +17,7 @@ const submitCredentials = (password) => {
     target: { value: password },
   });
   fireEvent.submit(
-    screen.getByRole("button", { name: /^login$/i }).closest("form")
+    screen.getByRole("button", { name: /^log in$/i }).closest("form")
   );
 };
 

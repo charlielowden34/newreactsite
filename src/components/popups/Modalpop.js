@@ -6,17 +6,26 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../user/auth/auth";
 import { useEffect, useState } from "react";
 import { modal as modalConfig } from "../../motion/presets";
+import { useModalA11y } from "../../hooks/useModalA11y";
+
+export const WELCOME_MODAL_STORAGE_KEY = "welcomeModalSeen";
 
 export const Modal = ({ show, onClose }) => {
   const auth = useAuth();
   const [isModalOpen, setModalOpen] = useState(false);
-  const SESSION_KEY = "welcomeModalClosed";
 
   useEffect(() => {
-    if (!sessionStorage.getItem(SESSION_KEY) && auth.user) {
+    if (!auth.user || localStorage.getItem(WELCOME_MODAL_STORAGE_KEY)) {
+      return undefined;
+    }
+
+    // Let the page settle before interrupting with the welcome message.
+    const timer = window.setTimeout(() => {
       setModalOpen(true);
       document.documentElement.setAttribute("modal", "open");
-    }
+    }, 900);
+
+    return () => window.clearTimeout(timer);
   }, [auth.user]);
 
   const reducedMotion = useReducedMotion();
@@ -26,6 +35,7 @@ export const Modal = ({ show, onClose }) => {
     config: modalConfig,
     immediate: reducedMotion,
   });
+  const dialogRef = useModalA11y(Boolean(show && isModalOpen), onClose);
 
   if (!show) return null;
 
@@ -39,6 +49,8 @@ export const Modal = ({ show, onClose }) => {
           onClick={onClose}
         >
           <animated.div
+            ref={dialogRef}
+            tabIndex={-1}
             className="modal"
             style={springProps}
             role="dialog"

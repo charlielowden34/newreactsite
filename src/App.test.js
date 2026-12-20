@@ -27,20 +27,20 @@ test("redirects unauthenticated visitors to the login page", async () => {
   renderApp();
 
   const heading = await screen.findByRole("heading", { level: 1 });
-  expect(heading).toHaveTextContent(/login/i);
+  expect(heading).toHaveTextContent(/log in/i);
   expect(
     screen.getByPlaceholderText("Enter a valid email address"),
   ).toBeInTheDocument();
 });
 
-test("404 page links Signup to the real signup route", async () => {
+test("404 page links Sign up to the real signup route", async () => {
   window.location.hash = "#/nope";
   renderApp();
 
   expect(
     await screen.findByRole("heading", { name: /404 page not found/i }),
   ).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /signup/i })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: /sign up/i })).toHaveAttribute(
     "href",
     "#/user/signup",
   );

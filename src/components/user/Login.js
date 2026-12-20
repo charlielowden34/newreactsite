@@ -1,12 +1,20 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useAuth } from "./auth/auth";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "../../logo.webp";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import AuthShell from "./AuthShell";
 import { API_BASE_URL } from "../../config/api";
+import {
+  EMAIL_MESSAGE,
+  EMAIL_PATTERN,
+  MAX_EMAIL_LENGTH,
+  NETWORK_ERROR_MESSAGE,
+  PASSWORD_MAX,
+  PASSWORD_MIN,
+} from "../../utils/validation";
 
 const Login = () => {
   const {
@@ -14,18 +22,18 @@ const Login = () => {
     handleSubmit,
     reset,
     setError,
+    clearErrors,
     formState: { errors },
   } = useForm();
   const [loading, setLoading] = useState(false);
   const [seePassword, setSeePassword] = useState(false);
   const auth = useAuth();
-  const navigate = useNavigate();
-  const changePath = () => {
-    navigate("/user/signup");
-  };
+  const location = useLocation();
+  const notice = location.state?.notice;
 
   const onLogin = async (data) => {
     setLoading(true);
+    clearErrors("root.server");
     try {
       const res = await fetch(`${API_BASE_URL}/user/login`, {
         method: "POST",
@@ -33,20 +41,42 @@ const Login = () => {
         body: JSON.stringify(data),
         credentials: "include",
       });
-      const result = await res.json();
-      if (result.status === "Failed" && result.message) {
+
+      let result = null;
+      try {
+        result = await res.json();
+      } catch (parseErr) {
+        result = null;
+      }
+
+      if (res.ok === false || !result) {
         setError("root.server", {
           type: "server",
-          message: result.message,
+          message:
+            (result && result.message) ||
+            "We couldn't sign you in right now. Please try again.",
+        });
+      } else if (result.status === "Failed") {
+        setError("root.server", {
+          type: "server",
+          message: result.message || "Invalid email or password.",
         });
       } else if (result.status === "Success" && result.data) {
         // BasicRoute redirects once auth.user is set (back to a protected
         // route that bounced here, or Home otherwise).
         reset();
         auth.login(result.data);
+      } else {
+        setError("root.server", {
+          type: "server",
+          message: "We couldn't sign you in right now. Please try again.",
+        });
       }
     } catch (err) {
-      console.log(err);
+      setError("root.server", {
+        type: "server",
+        message: NETWORK_ERROR_MESSAGE,
+      });
     } finally {
       setLoading(false);
     }
@@ -54,101 +84,124 @@ const Login = () => {
 
   return (
     <>
-      <title>Login</title>
-      <meta name="description" content="Login" />
-      <meta property="og:title" content="Login | New React Site" />
+      <title>Log in</title>
+      <meta name="description" content="Log in to your account" />
+      <meta property="og:title" content="Log in | New React Site" />
       <meta property="og:image" content={logo} />
       <AuthShell
         kicker="Welcome back"
-        title="Login"
+        title="Log in"
         subtitle="Sign in to continue to your dashboard and explore the refreshed site."
       >
-        {loading ? (
-          <div className="loading-state" role="status">
-            <span className="spinner" aria-hidden="true" />
-            Please wait...
-          </div>
-        ) : (
-          <form
-            className="auth-form"
-            onSubmit={handleSubmit(onLogin)}
-            autoComplete="off"
-          >
-            {errors.root?.server && (
-              <p className="form-error" role="alert">
-                {errors.root.server.message}
-              </p>
-            )}
+        {notice && (
+          <p className="form-status is-success" role="status">
+            {notice}
+          </p>
+        )}
 
-            <div className="form-field">
-              <label className="field-label" htmlFor="email">
-                Email
-              </label>
+        <form
+          className="auth-form"
+          onSubmit={handleSubmit(onLogin)}
+          autoComplete="on"
+          noValidate
+          aria-busy={loading}
+        >
+          {errors.root?.server && (
+            <p className="form-status is-error" role="alert">
+              {errors.root.server.message}
+            </p>
+          )}
+
+          <div className="form-field">
+            <label className="field-label" htmlFor="email">
+              Email
+            </label>
+            <input
+              id="email"
+              className="input"
+              autoComplete="email"
+              placeholder="Enter a valid email address"
+              type="email"
+              maxLength={MAX_EMAIL_LENGTH}
+              aria-invalid={errors.email ? "true" : undefined}
+              aria-describedby={errors.email ? "login-email-error" : undefined}
+              {...register("email", {
+                required: "Email address is required",
+                pattern: {
+                  value: EMAIL_PATTERN,
+                  message: EMAIL_MESSAGE,
+                },
+              })}
+            />
+            {errors.email && (
+              <small id="login-email-error" className="form-error">
+                {errors.email.message}
+              </small>
+            )}
+          </div>
+
+          <div className="form-field">
+            <label className="field-label" htmlFor="password">
+              Password
+            </label>
+            <div className="form-control">
               <input
-                id="email"
-                className="input"
-                autoComplete="on"
-                placeholder="Enter a valid email address"
-                type="email"
-                {...register("email", {
-                  required: "Email address is required",
-                  pattern: {
-                    value: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
-                    message: "Enter a valid email address",
+                id="password"
+                className="input input-with-icon"
+                type={seePassword ? "text" : "password"}
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                minLength={PASSWORD_MIN}
+                maxLength={PASSWORD_MAX}
+                aria-invalid={errors.password ? "true" : undefined}
+                aria-describedby={
+                  errors.password ? "login-password-error" : undefined
+                }
+                {...register("password", {
+                  required: "Password is required",
+                  minLength: {
+                    value: PASSWORD_MIN,
+                    message: `Password must be at least ${PASSWORD_MIN} characters`,
                   },
                 })}
               />
-              {errors.email && (
-                <small className="form-error">{errors.email.message}</small>
-              )}
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setSeePassword((prev) => !prev)}
+                aria-label={seePassword ? "Hide password" : "Show password"}
+                aria-pressed={seePassword}
+              >
+                <FontAwesomeIcon icon={seePassword ? faEye : faEyeSlash} />
+              </button>
             </div>
+            {errors.password && (
+              <small id="login-password-error" className="form-error">
+                {errors.password.message}
+              </small>
+            )}
+          </div>
 
-            <div className="form-field">
-              <label className="field-label" htmlFor="password">
-                Password
-              </label>
-              <div className="form-control">
-                <input
-                  id="password"
-                  className="input input-with-icon"
-                  type={seePassword ? "text" : "password"}
-                  autoComplete="on"
-                  placeholder="Enter your password"
-                  minLength={8}
-                  maxLength={28}
-                  {...register("password", {
-                    required: "Password is required",
-                  })}
-                />
-                <button
-                  type="button"
-                  className="password-toggle"
-                  onClick={() => setSeePassword((prev) => !prev)}
-                  aria-label={seePassword ? "Hide password" : "Show password"}
-                >
-                  <FontAwesomeIcon icon={seePassword ? faEye : faEyeSlash} />
-                </button>
-              </div>
-              {errors.password && (
-                <small className="form-error">{errors.password.message}</small>
-              )}
-            </div>
-
-            <button
-              className="btn btn-primary btn-full"
-              type="submit"
-              disabled={loading}
-            >
-              {loading ? "Logging in..." : "Login"}
-            </button>
-          </form>
-        )}
+          <button
+            className="btn btn-primary btn-full"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Logging in..." : "Log in"}
+          </button>
+        </form>
 
         <p className="auth-switch">
           Don&apos;t have an account?{" "}
-          <button type="button" onClick={changePath} disabled={loading}>
+          <Link
+            to="/user/signup"
+            onClick={(event) => {
+              if (loading) event.preventDefault();
+            }}
+            aria-disabled={loading || undefined}
+          >
             Sign up here
-          </button>
+          </Link>
         </p>
       </AuthShell>
     </>

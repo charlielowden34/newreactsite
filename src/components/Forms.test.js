@@ -36,7 +36,6 @@ const fillForm = (container) => {
 };
 
 beforeEach(() => {
-  window.alert = jest.fn();
   global.fetch = jest.fn();
 });
 
@@ -79,7 +78,7 @@ test("submits contact details to the Contact endpoint and resets on success", as
   expect(payload.dob).toMatch(/^1990-01-01/);
 
   await waitFor(() =>
-    expect(window.alert).toHaveBeenCalledWith(
+    expect(screen.getByRole("status")).toHaveTextContent(
       "Thanks! Your message has been sent."
     )
   );
@@ -103,7 +102,7 @@ test("keeps the form values and shows the server error on failure", async () => 
   fireEvent.submit(container.querySelector("form"));
 
   await waitFor(() =>
-    expect(window.alert).toHaveBeenCalledWith(
+    expect(screen.getByRole("alert")).toHaveTextContent(
       "Contact service is temporarily unavailable."
     )
   );
@@ -111,5 +110,20 @@ test("keeps the form values and shows the server error on failure", async () => 
     expect(screen.getByPlaceholderText("Enter your first name")).toHaveValue(
       "Ada"
     )
+  );
+});
+
+test("shows an inline error when the network request fails", async () => {
+  global.fetch.mockRejectedValue(new Error("offline"));
+
+  const { container } = render(<Form />);
+  fillForm(container);
+  fireEvent.submit(container.querySelector("form"));
+
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    /failed to submit details/i
+  );
+  expect(screen.getByPlaceholderText("Enter your first name")).toHaveValue(
+    "Ada"
   );
 });

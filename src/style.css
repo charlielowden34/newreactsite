@@ -307,6 +307,13 @@ html.lg-on {
   transform: translateY(0);
 }
 
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+  box-shadow: none;
+}
+
 .btn-primary {
   background: var(--brand-solid);
   color: #ffffff;
@@ -2028,6 +2035,30 @@ select.input {
   font-weight: 500;
   line-height: 1.4;
 }
+.field-hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.form-status {
+  margin: 0 0 18px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.form-status.is-error {
+  color: var(--danger);
+  border-color: rgba(220, 38, 38, 0.25);
+  background: rgba(220, 38, 38, 0.08);
+}
+.form-status.is-success {
+  color: var(--brand);
+  border-color: rgba(15, 118, 110, 0.25);
+  background: var(--brand-wash);
+}
 .form-actions {
   grid-column: 1 / -1;
   display: flex;
@@ -2213,6 +2244,9 @@ select.input {
   border: 1px solid rgba(220, 38, 38, 0.25);
   border-radius: 9px;
   background: rgba(220, 38, 38, 0.08);
+}
+.auth-form .form-status {
+  margin-bottom: 0;
 }
 .auth-switch {
   margin-top: 22px;
@@ -2471,6 +2505,13 @@ select.input {
   border-color: var(--danger);
   background: rgba(220, 38, 38, 0.06);
   filter: none;
+}
+.modal:focus {
+  outline: none;
+}
+.modal-close:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 #welcomeModal.modal-overlay {
   display: none;

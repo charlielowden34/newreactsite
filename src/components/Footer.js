@@ -124,12 +124,12 @@ function Footer() {
 
             <div className="footer-column">
               <h3 className="footer-column-title">Contact</h3>
-              <Link to="mailto:test@test.com" className="footer-contact-item">
+              <a href="mailto:test@test.com" className="footer-contact-item">
                 test@test.com
-              </Link>
-              <Link to="tel:0123456789" className="footer-contact-item">
+              </a>
+              <a href="tel:0123456789" className="footer-contact-item">
                 012 345 6789
-              </Link>
+              </a>
               <span className="footer-contact-item">
                 0123 Test Building, Test Area
                 <br />

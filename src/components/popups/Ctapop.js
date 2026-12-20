@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTimes } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import { modal as modalConfig } from "../../motion/presets";
+import { useModalA11y } from "../../hooks/useModalA11y";
 
 export const Modal = ({ show, onClose }) => {
   const reducedMotion = useReducedMotion();
@@ -12,12 +13,15 @@ export const Modal = ({ show, onClose }) => {
     config: modalConfig,
     immediate: reducedMotion,
   });
+  const dialogRef = useModalA11y(show, onClose);
 
   if (!show) return null;
 
   return (
     <div className="modal-overlay" role="presentation" onClick={onClose}>
       <animated.div
+        ref={dialogRef}
+        tabIndex={-1}
         className="modal-content modal"
         style={springProps}
         role="dialog"
@@ -62,12 +66,15 @@ export const ModalCta = ({ show, onClose }) => {
     config: modalConfig,
     immediate: reducedMotion,
   });
+  const dialogRef = useModalA11y(show, onClose);
 
   if (!show) return null;
 
   return (
     <div className="modal-overlay" role="presentation" onClick={onClose}>
       <animated.div
+        ref={dialogRef}
+        tabIndex={-1}
         className="modal-content modal"
         style={springProps}
         role="dialog"
@@ -91,13 +98,13 @@ export const ModalCta = ({ show, onClose }) => {
           help you find the right next step.
         </p>
         <div className="modal-footer">
-          <Link
-            to="tel:012-345-6789"
+          <a
+            href="tel:012-345-6789"
             className="btn btn-primary"
             onClick={onClose}
           >
             012-345-6789
-          </Link>
+          </a>
         </div>
       </animated.div>
     </div>

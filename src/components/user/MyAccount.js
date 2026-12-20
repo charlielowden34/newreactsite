@@ -15,6 +15,7 @@ const AccountPanels = ({
   openModal,
   onOpenModal,
   onCloseModal,
+  onSaved,
 }) => {
   const reducedMotion = useReducedMotion();
   const active = tabs.find((tab) => tab.title === activeTab);
@@ -61,7 +62,11 @@ const AccountPanels = ({
           </ul>
 
           {editable && (
-            <AccountChanges show={openModal} onClose={onCloseModal} />
+            <AccountChanges
+              show={openModal}
+              onClose={onCloseModal}
+              onSaved={onSaved}
+            />
           )}
         </animated.div>
       ))}
@@ -72,6 +77,17 @@ const AccountPanels = ({
 const MyAccount = () => {
   const { user, loading } = useAuth();
   const [openModal, setOpenModal] = useState(false);
+  const [saveNotice, setSaveNotice] = useState("");
+
+  const handleOpenModal = () => {
+    setSaveNotice("");
+    setOpenModal(true);
+  };
+
+  const handleSaved = (message) => {
+    setOpenModal(false);
+    setSaveNotice(message || "Your details were updated.");
+  };
 
   useEffect(() => {
     if (openModal) {
@@ -198,6 +214,11 @@ const MyAccount = () => {
 
           <div className="page-section">
             <div className="container">
+              {saveNotice && (
+                <p className="form-status is-success" role="status">
+                  {saveNotice}
+                </p>
+              )}
               <Reveal className="account-card" y={16}>
                 <div
                   className="account-tabs"
@@ -225,8 +246,9 @@ const MyAccount = () => {
                   tabs={tabs}
                   activeTab={activeTab}
                   openModal={openModal}
-                  onOpenModal={() => setOpenModal(true)}
+                  onOpenModal={handleOpenModal}
                   onCloseModal={() => setOpenModal(false)}
+                  onSaved={handleSaved}
                 />
               </Reveal>
             </div>

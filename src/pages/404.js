@@ -50,11 +50,11 @@ function PageNotFound() {
                 Home
               </Link>
               <Link to="/user/login" className="btn btn-secondary">
-                Login
+                Log in
                 <FontAwesomeIcon icon={faArrowRight} className="btn-arrow" />
               </Link>
               <Link to="/user/signup" className="btn btn-secondary">
-                Signup
+                Sign up
               </Link>
             </div>
           </Reveal>

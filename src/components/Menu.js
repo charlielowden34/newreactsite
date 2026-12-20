@@ -217,7 +217,7 @@ const Menu = () => {
                 onClick={onLogout}
               >
                 <FontAwesomeIcon icon={faSignOutAlt} />
-                Logout
+                Log out
               </button>
             </div>
           </div>

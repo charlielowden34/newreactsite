@@ -12,6 +12,10 @@ export const AuthProvider = ({ children }) => {
         setUser(user);
     }
 
+    const updateUser = (updates) => {
+        setUser((prev) => (prev ? { ...prev, ...updates } : prev));
+    };
+
     const logout = () => {
         setUser(null);
         localStorage.removeItem("darkMode");
@@ -40,7 +44,7 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, logout }}>
+        <AuthContext.Provider value={{ user, loading, login, logout, updateUser }}>
             {children}
         </AuthContext.Provider>
     )
