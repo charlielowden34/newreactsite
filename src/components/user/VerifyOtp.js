@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import AuthShell from "./AuthShell";
+import { API_BASE_URL } from "../../config/api";
 
 const VerifyOtp = () => {
   const [searchParams] = useSearchParams();
@@ -24,7 +25,7 @@ const VerifyOtp = () => {
       return;
     }
 
-    fetch(`http://localhost:4000/user/signup/verify-info?token=${token}`)
+    fetch(`${API_BASE_URL}/user/signup/verify-info?token=${token}`)
       .then((res) => res.json())
       .then((result) => {
         if (result.status === "Success") {
@@ -74,7 +75,7 @@ const VerifyOtp = () => {
     setSubmitting(true);
     setError("");
     try {
-      const res = await fetch("http://localhost:4000/user/signup/verify-otp", {
+      const res = await fetch(`${API_BASE_URL}/user/signup/verify-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, otp }),
@@ -98,7 +99,7 @@ const VerifyOtp = () => {
     if (resendCooldown > 0) return;
     setError("");
     try {
-      const res = await fetch("http://localhost:4000/user/signup/resend-otp", {
+      const res = await fetch(`${API_BASE_URL}/user/signup/resend-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token }),

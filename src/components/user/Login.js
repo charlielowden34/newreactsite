@@ -6,6 +6,7 @@ import logo from "../../logo.webp";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import AuthShell from "./AuthShell";
+import { API_BASE_URL } from "../../config/api";
 
 const Login = () => {
   const {
@@ -26,7 +27,7 @@ const Login = () => {
   const onLogin = async (data) => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:4000/user/login", {
+      const res = await fetch(`${API_BASE_URL}/user/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

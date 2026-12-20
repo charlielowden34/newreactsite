@@ -9,9 +9,7 @@ import {
 import { useState } from "react";
 import logo from "../logo.webp";
 import Reveal from "../motion/Reveal";
-
-const API_BASE_URL =
-  process.env.REACT_APP_API_BASE_URL || "http://localhost:4000";
+import { API_BASE_URL } from "../config/api";
 
 export const Form = () => {
   const {

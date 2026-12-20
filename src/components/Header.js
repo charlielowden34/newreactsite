@@ -14,8 +14,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { getDisplayName, getInitials } from "./user/userDisplay";
-
-const API_BASE_URL = "http://localhost:4000";
+import { API_BASE_URL } from "../config/api";
 
 const BREADCRUMB_ROUTES = [
   "/about",

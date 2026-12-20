@@ -18,8 +18,7 @@ import { useAuth } from "./user/auth/auth";
 import { useTheme } from "./DarkMode";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { getDisplayName, getInitials } from "./user/userDisplay";
-
-const API_BASE_URL = "http://localhost:4000";
+import { API_BASE_URL } from "../config/api";
 
 const NAV_LINKS = [
   { to: "/", label: "Home", icon: faHome },

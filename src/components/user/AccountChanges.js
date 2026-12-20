@@ -16,6 +16,7 @@ import DatePicker from "react-datepicker";
 import { useEffect, useState } from "react";
 import { useAuth } from "./auth/auth";
 import { modal as modalConfig } from "../../motion/presets";
+import { API_BASE_URL } from "../../config/api";
 
 export const AccountChanges = ({ show, onClose }) => {
   const { user } = useAuth();
@@ -73,7 +74,7 @@ export const AccountChanges = ({ show, onClose }) => {
     );
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:4000/user/updates", {
+      const res = await fetch(`${API_BASE_URL}/user/updates`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId: user._id, updates: filtered }),

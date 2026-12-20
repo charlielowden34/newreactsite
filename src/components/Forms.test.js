@@ -60,7 +60,7 @@ test("submits contact details to the Contact endpoint and resets on success", as
 
   await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(1));
   expect(global.fetch).toHaveBeenCalledWith(
-    "http://localhost:4000/contact",
+    "https://user-server-nzts.onrender.com/contact",
     expect.objectContaining({
       method: "POST",
       headers: { "Content-Type": "application/json" },

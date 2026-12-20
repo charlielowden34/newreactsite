@@ -11,6 +11,7 @@ import DatePicker from "react-datepicker";
 import { useNavigate } from "react-router-dom";
 import logo from "../../logo.webp";
 import AuthShell from "./AuthShell";
+import { API_BASE_URL } from "../../config/api";
 
 const Signup = () => {
   const {
@@ -34,7 +35,7 @@ const Signup = () => {
   const onSignup = async (data) => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:4000/user/signup", {
+      const res = await fetch(`${API_BASE_URL}/user/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

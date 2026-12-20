@@ -3,7 +3,7 @@ import { sessionService } from "redux-react-session";
 
 export const loginUser = (credentials, location, errors) => {
     return () => {
-        axios.post('http://localhost:4000/user/signup',
+        axios.post('https://user-server-nzts.onrender.com/user/signup',
             credentials,
             {
                 headers: {
@@ -41,7 +41,7 @@ export const loginUser = (credentials, location, errors) => {
 
 export const signupUser = (credentials, location, errors) => {
     return (dispatch) => {
-        axios.post('http://localhost:4000/user/login',
+        axios.post('https://user-server-nzts.onrender.com/user/login',
             credentials,
             {
                 headers: {
