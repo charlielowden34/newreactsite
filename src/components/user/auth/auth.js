@@ -19,7 +19,7 @@ export const AuthProvider = ({ children }) => {
     useEffect(() => {
         const checkUser = async () => {
             try {
-                const res = await fetch('https://user-server-nzts.onrender.com/user/check-user', {
+                const res = await fetch('http://localhost:4000/user/check-user', {
                     credentials: "include",
                 });
                 const data = await res.json();

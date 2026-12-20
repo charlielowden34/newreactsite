@@ -1,25 +1,30 @@
 import { createPortal } from "react-dom";
-import { useSpring, animated } from "@react-spring/web";
+import { useSpring, animated, useReducedMotion } from "@react-spring/web";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTimes } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import { useAuth } from "../user/auth/auth";
 import { useEffect, useState } from "react";
+import { modal as modalConfig } from "../../motion/presets";
 
 export const Modal = ({ show, onClose }) => {
   const auth = useAuth();
   const [isModalOpen, setModalOpen] = useState(false);
   const SESSION_KEY = "welcomeModalClosed";
+
   useEffect(() => {
     if (!sessionStorage.getItem(SESSION_KEY) && auth.user) {
       setModalOpen(true);
       document.documentElement.setAttribute("modal", "open");
     }
   }, [auth.user]);
+
+  const reducedMotion = useReducedMotion();
   const springProps = useSpring({
     opacity: show ? 1 : 0,
-    transform: show ? "translateY(0)" : "translateY(-50px)",
-    config: { tension: 300, friction: 60 },
+    transform: show ? "translateY(0)" : "translateY(-24px)",
+    config: modalConfig,
+    immediate: reducedMotion,
   });
 
   if (!show) return null;
@@ -29,51 +34,61 @@ export const Modal = ({ show, onClose }) => {
       {isModalOpen ? (
         <div
           id="welcomeModal"
-          className="modal-overlay hidden fixed bg-[#00000080] [html[modal='open']_&]:flex justify-center items-center z-50 top-0 left-0 w-full h-full"
+          className="modal-overlay"
+          role="presentation"
+          onClick={onClose}
         >
           <animated.div
-            className="modal relative mx-4 bg-gradient-to-bl from-sky-300 to-sky-200 p-4 rounded-md max-w-3xl w-full shadow-lg lg:mx-0"
+            className="modal"
             style={springProps}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="welcome-modal-title"
+            onClick={(event) => event.stopPropagation()}
           >
-            <div className="modal-header overflow-hidden">
-              <button
-                className="close-button px-4 py-2 absolute top-2 right-2 text-sm text-sm bg-gradient-to-bl from-blue-600 to-blue-500 text-[#f0f3f5] capitalize shadow-lg rounded-md sm:text-lg"
-                onClick={onClose}
-              >
-                <FontAwesomeIcon icon={faTimes} />
-              </button>
-              <h2>Modal Title</h2>
+            <button
+              type="button"
+              className="modal-close"
+              onClick={onClose}
+              aria-label="Close welcome message"
+            >
+              <FontAwesomeIcon icon={faTimes} />
+            </button>
+
+            <div className="modal-header">
+              <span className="section-kicker">Welcome</span>
+              <h2 id="welcome-modal-title">
+                A fresh look, built to keep things simple.
+              </h2>
             </div>
+
             <div className="modal-content">
-              <div className="">
-                <p>
-                  <b>Lorem Ipsum</b> is simply dummy text of the printing and
-                  typesetting industry. Lorem Ipsum has been the industry's
-                  standard dummy text ever since the 1500s, when an unknown
-                  printer took a galley of type and scrambled it to make a type
-                  specimen book. It has survived not only five centuries, but
-                  also the leap into electronic typesetting, remaining
-                  essentially unchanged. It was popularised in the 1960s with
-                  the release of Letraset sheets containing Lorem Ipsum
-                  passages, and more recently with desktop publishing software
-                  like Aldus PageMaker including versions of Lorem Ipsum.
-                </p>
-              </div>
+              <p>
+                Welcome to the refreshed New React Site. The experience has been
+                rebuilt around clarity, speed, and thoughtful details — from the
+                first screen to every page beyond it. Take a look around and let
+                us know what you think.
+              </p>
             </div>
+
             <div className="modal-footer">
-              <button onClick={onClose}>
-                <Link
-                  className="block px-4 py-2 mb-1 bg-gradient-to-bl from-blue-600 to-blue-500 text-white capitalize shadow-lg pointer rounded-md text-sm"
-                  to="/about"
-                >
-                  View More
+              <div className="modal-actions">
+                <Link to="/about" className="btn btn-primary" onClick={onClose}>
+                  Explore the site
                 </Link>
-              </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={onClose}
+                >
+                  Maybe later
+                </button>
+              </div>
             </div>
           </animated.div>
         </div>
       ) : null}
     </>,
-    document.body,
+    document.body
   );
 };

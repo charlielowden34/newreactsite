@@ -1,52 +1,67 @@
-import { faBan } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight, faHouse } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import logo from "../logo.webp";
 import { useEffect } from "react";
+import Reveal from "../motion/Reveal";
 
 function PageNotFound() {
-    useEffect(() => {
-        document.documentElement.setAttribute('error', '404');
+  useEffect(() => {
+    document.documentElement.setAttribute("error", "404");
 
-        return () => {
-            document.documentElement.removeAttribute("error");
-        }
-    },[])
-    return (
-        <>
-            <title>404 - Page Not Found</title>
-            <meta name="description" content="404 - Page Not Found" />
-            <meta property="og:title" content="404 | Page Not Found" />
-            <meta property="og:image" content={logo} />
-            <main id="main" className="flex items-center justify-center">
-                <div className="404-page text-center">
-                    <div className="container">
-                        <div className='m-4'>
-                            <h1 className="text-center text-4xl font-bold"><span>404</span> Page Not Found</h1>
-                            <FontAwesomeIcon icon={faBan} size="10x" opacity={0.1} />
-                            <p className="m-2">The page you are trying to browse doesn't exist</p>
-                            <div className="404-nav">
-                                <div className="button">
-                                    <button>
-                                        <Link to={"/"} className="block px-4 py-2 mb-1 bg-[#008b8b] text-black uppercase shadow-[0_4px_6px_0_rgba(0,0,0,0.5)] pointer rounded-md text-sm">Home</Link>
-                                    </button>
-                                </div>
-                                <div className="button">
-                                    <button>
-                                        <Link to={"/user/login"} className="block px-4 py-2 mb-1 bg-[#008b8b] text-black uppercase shadow-[0_4px_6px_0_rgba(0,0,0,0.5)] pointer rounded-md text-sm">Login</Link>
-                                    </button>
-                                </div>
-                                <div className="button">
-                                    <button>
-                                        <Link to={"/user-signup"} className="block px-4 py-2 mb-1 bg-[#008b8b] text-black uppercase shadow-[0_4px_6px_0_rgba(0,0,0,0.5)] pointer rounded-md text-sm">Signup</Link>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </main>
-        </>
-    )
+    return () => {
+      document.documentElement.removeAttribute("error");
+    };
+  }, []);
+
+  return (
+    <>
+      <title>404 - Page Not Found</title>
+      <meta name="description" content="404 - Page Not Found" />
+      <meta property="og:title" content="404 | Page Not Found" />
+      <meta property="og:image" content={logo} />
+      <main id="main" className="not-found-page">
+        <div className="container">
+          <Reveal className="not-found-inner" y={14} scale={0.98}>
+            <Link
+              to="/"
+              className="brand brand-center"
+              title="Home"
+              style={{ justifyContent: "center", marginBottom: "28px" }}
+            >
+              <span className="brand-mark" aria-hidden="true">
+                N
+              </span>
+              <span className="brand-name">New React Site</span>
+            </Link>
+
+            <span className="not-found-code" aria-hidden="true">
+              404
+            </span>
+            <h1>404 Page Not Found</h1>
+            <p>
+              The page you are trying to browse doesn&apos;t exist or may have
+              moved. Let&apos;s get you back to somewhere useful.
+            </p>
+
+            <div className="not-found-actions">
+              <Link to="/" className="btn btn-primary">
+                <FontAwesomeIcon icon={faHouse} />
+                Home
+              </Link>
+              <Link to="/user/login" className="btn btn-secondary">
+                Login
+                <FontAwesomeIcon icon={faArrowRight} className="btn-arrow" />
+              </Link>
+              <Link to="/user/signup" className="btn btn-secondary">
+                Signup
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </main>
+    </>
+  );
 }
+
 export default PageNotFound;

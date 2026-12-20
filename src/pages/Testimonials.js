@@ -1,48 +1,64 @@
 import logo from "../logo.webp";
-import { faCircleDot, faStar } from "@fortawesome/free-solid-svg-icons";
+import { faStar } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import "../Carousel.css";
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { animated, useSpring, useInView } from "@react-spring/web";
 import Masonry from "react-masonry-css";
+import { useReducedMotion } from "@react-spring/web";
+import Reveal from "../motion/Reveal";
 
 const revcontent = [
   {
     id: 1,
-    revname: "Review One",
-    rating: 1,
-    text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+    revname: "Alex Morgan",
+    role: "Product Lead",
+    initials: "AM",
+    rating: 5,
+    text: "The new direction feels calm and confident. It finally gives our content room to breathe, and visitors can understand the story from the very first screen. Every section has a clear purpose without feeling crowded or noisy.",
   },
   {
     id: 2,
-    revname: "Review Two",
-    rating: 2,
-    text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+    revname: "Jamie Rivera",
+    role: "Creative Director",
+    initials: "JR",
+    rating: 5,
+    text: "A much clearer story from the first screen. The structure makes every next step obvious, and the visual rhythm carries through beautifully from page to page. It has made our team's reviews faster and far more focused.",
   },
   {
     id: 3,
-    revname: "Review Three",
-    rating: 3,
-    text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+    revname: "Priya Shah",
+    role: "Founder, Studio North",
+    initials: "PS",
+    rating: 5,
+    text: "Everything feels intentional. The site is fast to scan, easy to navigate, and genuinely pleasant to use on both desktop and mobile. We have had consistent positive feedback from clients since launching the refresh.",
   },
   {
     id: 4,
-    revname: "Review Four",
+    revname: "Daniel Kim",
+    role: "Operations Manager",
+    initials: "DK",
     rating: 4,
-    text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+    text: "The handoff was straightforward and the layout system is easy to extend. Small details like spacing, labels, and focus states make the day-to-day experience feel polished for both our team and our customers.",
   },
   {
     id: 5,
-    revname: "Review Five",
+    revname: "Sofia Bennett",
+    role: "Marketing Lead",
+    initials: "SB",
     rating: 5,
-    text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+    text: "Our message is finally front and center. The page loads quickly, the calls to action feel natural, and the overall experience gives people confidence to keep exploring. It is a strong foundation for everything we plan to add next.",
   },
   {
     id: 6,
-    revname: "Review Six",
-    rating: 1,
-    text: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+    revname: "Marcus Lee",
+    role: "Independent Consultant",
+    initials: "ML",
+    rating: 5,
+    text: "Clean, modern, and thoughtfully put together. I appreciate how the layout stays out of the way and lets the content lead. The responsive behaviour is reliable, and the whole experience feels considered from start to finish.",
   },
 ];
 
@@ -60,10 +76,10 @@ const OptionalSlider = ({ children, className = "", sliderSettings }) => {
       <>
         <title>Testimonials</title>
         <meta name="description" content="Testimonials" />
-        <meta property="og:title" content="Testimonials | My New React App" />
+        <meta property="og:title" content="Testimonials | New React Site" />
         <meta property="og:image" content={logo} />
         <Masonry
-          className={className}
+          className="testimonials-grid"
           breakpointCols={breakpointColumnsObj}
           columnClassName="testimonials-masonry-grid_column"
         >
@@ -74,40 +90,23 @@ const OptionalSlider = ({ children, className = "", sliderSettings }) => {
   }
 
   return (
-    <Slider className={className} {...sliderSettings}>
+    <Slider className={className || "testimonials-slider"} {...sliderSettings}>
       {children}
     </Slider>
   );
 };
 
 export const RevText = ({ text, maxChars = 350, isExpanded, readMore }) => {
-  const shortText = text.length > maxChars;
-  const fullText = shortText ? text.slice(0, maxChars) : text;
-  const visibleText = shortText ? text.slice(maxChars) : "";
-
-  const readMoreAnimate = useSpring({
-    opacity: isExpanded ? "1" : "0",
-    config: { friction: 60, tension: 300 },
-  });
+  const isLong = text.length > maxChars;
+  const visibleText = isLong && !isExpanded ? text.slice(0, maxChars) : text;
 
   return (
-    <p className="text-xs text-[#f0f3f5] md:text-sm">
-      {fullText}
-      {shortText && !isExpanded && "..."}
-      {shortText && (
-        <animated.span style={{ ...readMoreAnimate }}>
-          {isExpanded && visibleText}
-        </animated.span>
-      )}
-      {shortText && (
-        <button
-          onClick={readMore}
-          className={
-            "inline text-slate-900 font-bold italic" +
-            (isExpanded ? " ml-1" : "")
-          }
-        >
-          {isExpanded ? "Read less" : "Read more"}
+    <p className="review-text">
+      {visibleText}
+      {isLong && !isExpanded && "..."}
+      {isLong && (
+        <button type="button" onClick={readMore} className="read-more-btn">
+          {isExpanded ? " Read less" : " Read more"}
         </button>
       )}
     </p>
@@ -117,121 +116,104 @@ export const RevText = ({ text, maxChars = 350, isExpanded, readMore }) => {
 const RevSection = () => {
   const location = useLocation();
   const isPage = location.pathname === "/testimonials";
-  const [isExpandedId, setIsExpandedId] = useState(false);
-  var readMore = () => setIsExpandedId();
+  const [expandedId, setExpandedId] = useState(null);
+  const reducedMotion = useReducedMotion();
+
   const settings = {
-    centerMode: true,
-    className: "testimonialsSlider center my-10",
-    centerPadding: "60px",
+    centerMode: !isPage,
+    className: "testimonials-slider",
+    centerPadding: "40px",
     touchThreshold: 8,
     dots: true,
-    customPaging: (i) => (
-      <FontAwesomeIcon
-        icon={faCircleDot}
-        color="lightgrey"
-        size="xs"
-        className="[.slick-active_&]:text-lg duration-300"
-      />
-    ),
+    infinite: true,
+    speed: 350,
     slidesToShow: 3,
     slidesToScroll: 1,
-    arrows: true,
-    autoplay: true,
+    arrows: !isPage,
+    autoplay: !isPage && !reducedMotion,
     pauseOnHover: true,
-    focusOnSelect: true,
+    focusOnSelect: !isPage,
     pauseOnFocus: true,
-    afterChange: () => readMore(),
-    lazyLoad: "ondemand",
     autoplaySpeed: 6000,
     responsive: [
       {
         breakpoint: 1024,
         settings: {
-          slidesToShow: 1,
+          slidesToShow: 2,
+          arrows: false,
         },
       },
       {
-        breakpoint: 640,
+        breakpoint: 768,
         settings: {
           slidesToShow: 1,
-          dots: false,
-        },
-      },
-      {
-        breakpoint: 480,
-        settings: {
-          centerPadding: "30px",
-          slidesToShow: 1,
-          dots: false,
+          arrows: false,
+          centerMode: false,
         },
       },
     ],
   };
-  const [ref, inView] = useInView(
-    () => ({
-      from: {
-        opacity: 0,
-        x: 100,
-      },
-      to: {
-        opacity: 1,
-        x: 0,
-      },
-      config: {
-        friction: 60,
-        tension: 300,
-      },
-    }),
-    {
-      once: true,
-      rootMargin: "-50% 0px",
-    },
-  );
 
   return (
-    <animated.div ref={ref} style={{ overflow: "hidden", ...inView }}>
+    <div className="container">
       <OptionalSlider
-        className="testimonials flex gap-2 overflow-hidden"
-        sliderSettings={isPage ? "" : { ...settings }}
+        className="testimonials-slider"
+        sliderSettings={isPage ? undefined : settings}
       >
-        {revcontent.map(({ id, revname, rating, text }) => (
-          <div key={id} className="mb-2">
-            <div
-              className={
-                "revcontent text-white p-6 bg-gradient-to-br from-blue-600 to-blue-500 shadow-lg duration-500" +
-                (isPage ? "" : "")
-              }
+        {revcontent.map(({ id, revname, role, initials, rating, text }, index) => {
+          const card = (
+            <article className="review-card">
+              <div className="review-head">
+                <h2 className="review-name">{revname}</h2>
+                <div
+                  className="review-stars"
+                  aria-label={`${rating} out of 5 stars`}
+                >
+                  {[...Array(rating)].map((_, i) => (
+                    <FontAwesomeIcon icon={faStar} key={i} />
+                  ))}
+                </div>
+              </div>
+
+              <RevText
+                text={text}
+                maxChars={230}
+                isExpanded={expandedId === id}
+                readMore={() =>
+                  setExpandedId((prev) => (prev === id ? null : id))
+                }
+              />
+
+              <div className="review-person">
+                <span className="person-avatar" aria-hidden="true">
+                  {initials}
+                </span>
+                <div>
+                  <div className="person-name">{revname}</div>
+                  <div className="person-role">{role}</div>
+                </div>
+              </div>
+            </article>
+          );
+
+          return isPage ? (
+            <Reveal
+              as="div"
+              key={id}
+              className="review-item"
+              delay={index * 60}
+              y={14}
             >
-              <div className="revname">
-                <h3 className="text-xl text-[#f0f3f5] font-bold">{revname}</h3>
-              </div>
-              <div className="revrating mb-2">
-                {[...Array(rating)].map((_, i) => (
-                  <span key={i} className="revstar">
-                    <FontAwesomeIcon icon={faStar} color="yellow" />
-                  </span>
-                ))}
-              </div>
-              <div className="revtext">
-                <RevText
-                  key={id}
-                  id={id}
-                  text={text}
-                  maxChars={350}
-                  isExpanded={isExpandedId === id}
-                  readMore={() =>
-                    setIsExpandedId((prev) => (prev === id ? null : id))
-                  }
-                />
-              </div>
-              <div className="revlogo">
-                <img src={logo} className="max-w-20" alt="Review logo" />
-              </div>
+              {card}
+            </Reveal>
+          ) : (
+            <div key={id} className="review-item">
+              {card}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </OptionalSlider>
-    </animated.div>
+    </div>
   );
 };
 
@@ -244,14 +226,11 @@ export const TestimonialsSlider = () => {
       <RevSection />
       {!isPage && (
         <div className="container">
-          <button className="block mx-auto">
-            <Link
-              className="block px-4 py-2 mb-1 bg-gradient-to-r from-blue-600 to-blue-500 text-[#e0eefe] shadow-lg pointer rounded-md text-sm"
-              to="/testimonials"
-            >
+          <div className="testimonials-more">
+            <Link to="/testimonials" className="btn btn-primary">
               Read More Reviews
             </Link>
-          </button>
+          </div>
         </div>
       )}
     </>
@@ -261,16 +240,28 @@ export const TestimonialsSlider = () => {
 const Testimonials = () => {
   return (
     <main id="main">
-      <section className="carousel-wrapper w-full relative">
-        <div className="container">
-          <div className="m-4">
-            <h1 className="text-center text-2xl font-bold capitalize">
-              <span>Case</span> Studies
-            </h1>
-            <TestimonialsSlider />
+      <div className="testimonials-page-section">
+        <section className="page-hero">
+          <div className="container">
+            <Reveal className="page-hero-inner center" y={14}>
+              <span className="section-kicker">Testimonials</span>
+              <h1>
+                Loved by teams who care about the{" "}
+                <span className="accent">details.</span>
+              </h1>
+              <p>
+                A few kind words from people who have worked with the new
+                direction. These placeholder stories can be swapped for real
+                client quotes later.
+              </p>
+            </Reveal>
           </div>
+        </section>
+
+        <div className="page-section">
+          <TestimonialsSlider />
         </div>
-      </section>
+      </div>
     </main>
   );
 };

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
+import AuthShell from "./AuthShell";
 
 const VerifyOtp = () => {
   const [searchParams] = useSearchParams();
@@ -23,7 +24,7 @@ const VerifyOtp = () => {
       return;
     }
 
-    fetch(`https://user-server-nzts.onrender.com/user/signup/verify-info?token=${token}`)
+    fetch(`http://localhost:4000/user/signup/verify-info?token=${token}`)
       .then((res) => res.json())
       .then((result) => {
         if (result.status === "Success") {
@@ -39,12 +40,19 @@ const VerifyOtp = () => {
     return () => clearInterval(timerRef.current);
   }, [token]);
 
+  // Tick the resend cooldown down once per second; cleanup runs on unmount/change.
+  useEffect(() => {
+    if (resendCooldown <= 0) return undefined;
+    const id = setTimeout(() => setResendCooldown((prev) => prev - 1), 1000);
+    return () => clearTimeout(id);
+  }, [resendCooldown]);
+
   const startCountdown = (expiresAt) => {
     clearInterval(timerRef.current);
     const tick = () => {
       const diff = Math.max(
         0,
-        Math.floor((expiresAt.getTime() - Date.now()) / 1000),
+        Math.floor((expiresAt.getTime() - Date.now()) / 1000)
       );
       setSecondsLeft(diff);
       if (diff === 0) clearInterval(timerRef.current);
@@ -66,7 +74,7 @@ const VerifyOtp = () => {
     setSubmitting(true);
     setError("");
     try {
-      const res = await fetch("https://user-server-nzts.onrender.com/user/signup/verify-otp", {
+      const res = await fetch("http://localhost:4000/user/signup/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, otp }),
@@ -90,7 +98,7 @@ const VerifyOtp = () => {
     if (resendCooldown > 0) return;
     setError("");
     try {
-      const res = await fetch("https://user-server-nzts.onrender.com/user/signup/resend-otp", {
+      const res = await fetch("http://localhost:4000/user/signup/resend-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token }),
@@ -100,15 +108,6 @@ const VerifyOtp = () => {
       if (result.status === "Success") {
         startCountdown(new Date(result.expiresAt));
         setResendCooldown(30); // basic client-side throttle so they can't spam the button
-        const cooldownInterval = setInterval(() => {
-          setResendCooldown((prev) => {
-            if (prev <= 1) {
-              clearInterval(cooldownInterval);
-              return 0;
-            }
-            return prev - 1;
-          });
-        }, 1000);
       } else {
         setError(result.message);
       }
@@ -119,102 +118,104 @@ const VerifyOtp = () => {
 
   if (loading) {
     return (
-      <main id="main">
-        <p className="text-center py-16">Loading...</p>
-      </main>
+      <AuthShell
+        kicker="One more step"
+        title="Verify your email"
+        subtitle="Checking your verification link..."
+      >
+        <div className="loading-state" role="status">
+          <span className="spinner" aria-hidden="true" />
+          Loading...
+        </div>
+      </AuthShell>
     );
   }
 
   const expired = secondsLeft === 0;
 
   return (
-    <main id="main">
-      <div className="signup-page-section">
-        <h1 className="text-center text-3xl font-bold">
-          <span>Verify</span> your email
-        </h1>
-        <div className="container">
-          <div className="max-w-[480px] m-auto text-center">
-            {maskedEmail && !expired && (
-              <>
-                <p className="mb-2">
-                  Enter the 6-digit code sent to <strong>{maskedEmail}</strong>
-                </p>
-                <p className="mb-4 text-lg text-gray-500">
-                  Code expires in{" "}
-                  <span className="font-semibold text-black">
-                    {formatTime(secondsLeft)}
-                  </span>
-                </p>
-
-                <form onSubmit={onVerify}>
-                  <input
-                    className="w-full h-12 rounded-md border-2 p-2 text-center tracking-widest text-lg"
-                    maxLength={6}
-                    inputMode="numeric"
-                    value={otp}
-                    onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                    placeholder="123456"
-                    autoFocus
-                  />
-                  {error && (
-                    <p className="text-red-500 text-sm mt-2">{error}</p>
-                  )}
-                  <div className="mb-4 text-center md:px-2 mt-4">
-                    <div className="button">
-                      <button
-                        type="submit"
-                        disabled={submitting || otp.length !== 6}
-                        className="block w-full px-4 py-2 mb-3 bg-[#008b8b] text-black uppercase rounded-md text-sm disabled:cursor-not-allowed"
-                      >
-                        {submitting ? "Verifying..." : "Verify"}
-                      </button>
-                    </div>
-                  </div>
-                  <div className="mb-4 text-center md:px-2 mt-4">
-                    <div className="button">
-                      <button
-                        type="button"
-                        onClick={onResend}
-                        disabled={resendCooldown > 0}
-                        className="text-sm underline text-[#008b8b] disabled:text-gray-400 disabled:no-underline"
-                      >
-                        {resendCooldown > 0
-                          ? `Resend code (${resendCooldown}s)`
-                          : "Resend code"}
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              </>
-            )}
-
-            {(expired || (error && !maskedEmail)) && (
-              <div>
-                <p className="text-red-500 mb-4">
-                  {expired ? "This code has expired." : error}
-                </p>
-                {expired && (
-                  <button
-                    onClick={onResend}
-                    className="block w-full px-4 py-2 mb-3 bg-[#008b8b] text-black uppercase rounded-md text-sm"
-                  >
-                    Send a new code
-                  </button>
-                )}
-              </div>
-            )}
-
-            <Link
-              to="/user/signup"
-              className="inline-block mt-6 text-sm text-[#008b8b]"
-            >
-              ← Back to signup
-            </Link>
+    <AuthShell
+      kicker="One more step"
+      title="Verify your email"
+      subtitle="Enter the 6-digit code we sent to confirm your account."
+    >
+      {maskedEmail && !expired && (
+        <>
+          <div className="auth-timer">
+            <span>
+              Code sent to <strong>{maskedEmail}</strong>
+            </span>
+            <span>
+              Expires in <strong>{formatTime(secondsLeft)}</strong>
+            </span>
           </div>
+
+          <form className="auth-form" onSubmit={onVerify}>
+            <div className="form-field">
+              <label className="field-label" htmlFor="otp">
+                Verification code
+              </label>
+              <input
+                id="otp"
+                className="input auth-code-input"
+                maxLength={6}
+                inputMode="numeric"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+                placeholder="123456"
+                autoFocus
+              />
+            </div>
+
+            {error && (
+              <p className="form-error" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting || otp.length !== 6}
+              className="btn btn-primary btn-full"
+            >
+              {submitting ? "Verifying..." : "Verify"}
+            </button>
+
+            <button
+              type="button"
+              onClick={onResend}
+              disabled={resendCooldown > 0}
+              className="btn btn-secondary btn-full"
+            >
+              {resendCooldown > 0
+                ? `Resend code (${resendCooldown}s)`
+                : "Resend code"}
+            </button>
+          </form>
+        </>
+      )}
+
+      {(expired || (error && !maskedEmail)) && (
+        <div className="auth-form">
+          <p className="form-error" role="alert">
+            {expired ? "This code has expired." : error}
+          </p>
+          {expired && (
+            <button
+              type="button"
+              onClick={onResend}
+              className="btn btn-primary btn-full"
+            >
+              Send a new code
+            </button>
+          )}
         </div>
-      </div>
-    </main>
+      )}
+
+      <Link to="/user/signup" className="auth-back-link">
+        ← Back to signup
+      </Link>
+    </AuthShell>
   );
 };
 

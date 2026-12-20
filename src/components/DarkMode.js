@@ -1,4 +1,10 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import {
+    createContext,
+    useCallback,
+    useContext,
+    useState,
+    useEffect,
+} from "react";
 import { useAuth } from "./user/auth/auth";
 
 const ThemeContext = createContext(null);
@@ -7,33 +13,29 @@ export const ThemeProvider = ({ children }) => {
     const { user } = useAuth();
     const [dark, setDark] = useState(false);
 
-    useEffect(() => {
-        if (user && user.darkMode === true) {
-            setDark(true);
-            document.body.classList.add("dark-mode");
-            localStorage.setItem("darkMode", `${typeof user.darkMode === "boolean"}`);
+    const applyTheme = useCallback((nextDark) => {
+        const enabled = Boolean(nextDark);
+
+        setDark(enabled);
+        document.body.classList.toggle("dark-mode", enabled);
+
+        if (enabled) {
+            localStorage.setItem("darkMode", "true");
         } else {
-            setDark(false);
             localStorage.removeItem("darkMode");
-            document.body.classList.remove("dark-mode");
         }
-    }, [user]);
+    }, []);
+
+    useEffect(() => {
+        applyTheme(user && user.darkMode === true);
+    }, [user, applyTheme]);
 
     const enable = () => {
-        setDark((prev) => {
-            if (!prev) {
-                document.body.classList.add("dark-mode");
-                localStorage.setItem("darkMode", `${typeof user.darkMode === "boolean"}`);
-            } else {
-                document.body.classList.remove("dark-mode");
-                localStorage.removeItem("darkMode");
-            }
-            return !prev;
-        });
+        applyTheme(!dark);
     };
 
     return (
-        <ThemeContext.Provider value={{ dark, enable }}>
+        <ThemeContext.Provider value={{ dark, enable, setTheme: applyTheme }}>
             {children}
         </ThemeContext.Provider>
     );

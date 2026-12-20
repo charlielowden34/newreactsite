@@ -1,10 +1,73 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { animated, useReducedMotion, useTransition } from "@react-spring/web";
 import logo from "../../logo.webp";
 import { useAuth } from "./auth/auth";
-import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPenToSquare } from "@fortawesome/free-solid-svg-icons";
 import { AccountChanges } from "./AccountChanges";
+import { getDisplayName } from "./userDisplay";
+import Reveal from "../../motion/Reveal";
+import { snappy } from "../../motion/presets";
+
+const AccountPanels = ({
+  tabs,
+  activeTab,
+  openModal,
+  onOpenModal,
+  onCloseModal,
+}) => {
+  const reducedMotion = useReducedMotion();
+  const active = tabs.find((tab) => tab.title === activeTab);
+  const transitions = useTransition(active ? [active] : [], {
+    keys: (tab) => tab.title,
+    initial: { opacity: 1, transform: "translateY(0px)" },
+    from: { opacity: 0, transform: "translateY(6px)" },
+    enter: { opacity: 1, transform: "translateY(0px)" },
+    leave: { opacity: 0, transform: "translateY(-6px)" },
+    config: snappy,
+    immediate: reducedMotion,
+  });
+
+  return (
+    <div className="account-panels">
+      {transitions((style, { title, data, editable }) => (
+        <animated.div
+          key={title}
+          className="account-panel"
+          style={style}
+          role="tabpanel"
+        >
+          <div className="account-panel-head">
+            <h2>{title}</h2>
+            {editable && (
+              <button
+                type="button"
+                className="account-edit-btn"
+                onClick={onOpenModal}
+              >
+                <FontAwesomeIcon icon={faPenToSquare} />
+                Edit details
+              </button>
+            )}
+          </div>
+
+          <ul className="account-list">
+            {data.map(({ label, value, id }, index) => (
+              <li key={`${id}-${index}`} className="account-row">
+                <span className="account-label">{label}</span>
+                <p className="account-value">{value}</p>
+              </li>
+            ))}
+          </ul>
+
+          {editable && (
+            <AccountChanges show={openModal} onClose={onCloseModal} />
+          )}
+        </animated.div>
+      ))}
+    </div>
+  );
+};
 
 const MyAccount = () => {
   const { user, loading } = useAuth();
@@ -16,7 +79,24 @@ const MyAccount = () => {
     } else {
       document.documentElement.classList.remove("modal-open");
     }
+
+    return () => document.documentElement.classList.remove("modal-open");
   }, [openModal]);
+
+  const [activeTab, setActiveTab] = useState("Personal Information");
+
+  if (loading || !user) {
+    return (
+      <main id="main" className="page-section">
+        <div className="container">
+          <div className="loading-state" role="status">
+            <span className="spinner" aria-hidden="true" />
+            Loading...
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   const tabs = [
     {
@@ -37,24 +117,18 @@ const MyAccount = () => {
           id: user._id,
           label: "Email",
           value: (
-            <Link
-              className="text-[#008b8b] hue-rotate-[45deg] underline hover:text-slate-500"
-              to={"mailto:" + user.email}
-            >
+            <a href={`mailto:${user.email}`} className="account-link">
               {user.email}
-            </Link>
+            </a>
           ),
         },
         {
           id: user._id,
           label: "Phone",
           value: (
-            <Link
-              className="text-[#008b8b] hue-rotate-[45deg] underline hover:text-slate-500"
-              to={"tel:" + user.phone}
-            >
+            <a href={`tel:${user.phone}`} className="account-link">
               {user.phone}
-            </Link>
+            </a>
           ),
         },
         {
@@ -95,95 +169,66 @@ const MyAccount = () => {
     },
   ];
 
-  const [activeTab, setActiveTab] = useState("Personal Information");
-
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-
   return (
     <>
-      <title>{`${user.firstname}` + "'s Account"}</title>
-      <meta name="description" content={`${user.firstname}` + "'s Account"} />
+      <title>{`${user.firstname}'s Account`}</title>
+      <meta name="description" content={`${user.firstname}'s Account`} />
       <meta
         property="og:title"
-        content={`${user.firstname}` + "'s Account" + " | My New React App"}
+        content={`${user.firstname}'s Account | New React Site`}
       />
       <meta property="og:image" content={logo} />
       <main id="main">
         <div className="myaccount-page-section">
-          <h1 className="text-center text-3xl font-bold uppercase">
-            <span>Welcome,</span> {`${user.firstname} ${user.lastname}`}
-          </h1>
-          <div className="container">
-            <div className="m-4">
-              <ul className="account overflow-hidden border-2 rounded-xl shadow-lg">
-                <li className="account-tabs overflow-x-auto bg-[#e0eefe] rounded-t-lg">
-                  <ul className="inline-flex">
-                    {tabs.map(({ title }) => (
-                      <li
-                        key={title}
-                        onClick={() => setActiveTab(title)}
-                        className={
-                          "px-4 bg-gradient-to-r from-blue-600 to-blue-500 border-r-2 cursor-pointer select-none" +
-                          (activeTab === title ? " bg-gradient-to-l" : "")
-                        }
-                      >
-                        <h2
-                          className={
-                            "text-xs md:text-sm lg:text-lg" +
-                            (activeTab === title
-                              ? " text-[#e0eefe] font-bold opacity-100 underline"
-                              : " text-[#e0eefe] opacity-75")
-                          }
-                        >
-                          {title}
-                        </h2>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-                {tabs
-                  .filter((tab) => tab.title === activeTab)
-                  .map(({ title, data, editable }, index) => (
-                    <li
-                      key={`${title}-${index}`}
+          <section className="page-hero">
+            <div className="container">
+              <Reveal className="page-hero-inner center" y={14}>
+                <span className="section-kicker">My account</span>
+                <h1>
+                  Welcome,{" "}
+                  <span className="accent">{getDisplayName(user)}</span>
+                </h1>
+                <p>
+                  Review your details, keep your information up to date, and
+                  manage your account preferences.
+                </p>
+              </Reveal>
+            </div>
+          </section>
+
+          <div className="page-section">
+            <div className="container">
+              <Reveal className="account-card" y={16}>
+                <div
+                  className="account-tabs"
+                  role="tablist"
+                  aria-label="Account sections"
+                >
+                  {tabs.map(({ title }) => (
+                    <button
+                      key={title}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === title}
+                      onClick={() => setActiveTab(title)}
                       className={
-                        title + " p-4 bg-gradient-to-bl from-sky-200 to-sky-50"
+                        "account-tab" +
+                        (activeTab === title ? " is-active" : "")
                       }
                     >
-                      <ul key={title}>
-                        {editable && (
-                          <div
-                            key={`${index}-${editable}`}
-                            onClick={() => setOpenModal(true)}
-                            className="cursor-pointer float-right mx-2"
-                          >
-                            <FontAwesomeIcon
-                              icon={faPenToSquare}
-                              className="text-slate-700"
-                            />
-                          </div>
-                        )}
-                        <AccountChanges
-                          show={openModal}
-                          onClose={() => setOpenModal(false)}
-                        />
-                        {data.map(({ label, value, id }, index) => (
-                          <li
-                            key={`${id}-${index}`}
-                            className="text-xs md:text-sm"
-                          >
-                            <p className="inline-block font-bold text-slate-900">
-                              <b className="text-slate-700">{label}: </b>
-                              {value}
-                            </p>
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
+                      {title}
+                    </button>
                   ))}
-              </ul>
+                </div>
+
+                <AccountPanels
+                  tabs={tabs}
+                  activeTab={activeTab}
+                  openModal={openModal}
+                  onOpenModal={() => setOpenModal(true)}
+                  onCloseModal={() => setOpenModal(false)}
+                />
+              </Reveal>
             </div>
           </div>
         </div>
@@ -191,4 +236,5 @@ const MyAccount = () => {
     </>
   );
 };
+
 export default MyAccount;

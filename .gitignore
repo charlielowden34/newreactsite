@@ -11,6 +11,9 @@
 # production
 /build
 
+# local design mockups
+/mockups
+
 # misc
 .DS_Store
 .env.local

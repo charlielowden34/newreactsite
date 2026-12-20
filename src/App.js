@@ -1,38 +1,41 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { useSpring, animated } from "@react-spring/web";
+import { lazy, Suspense, useState, useEffect } from "react";
+import { useSpring, animated, useReducedMotion } from "@react-spring/web";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUp } from "@fortawesome/free-solid-svg-icons";
 import { UAParser } from "ua-parser-js";
 import "../src/style.css";
 import "../src/responsive.css";
-import Login from "./components/user/Login";
-import Signup from "./components/user/Signup";
+import { snappy, elastic } from "./motion/presets";
 import Home from "./pages/Home";
-import About, { elastic } from "./pages/About";
-import Gallery from "./pages/Gallery";
-import Testimonials from "./pages/Testimonials";
-import ContactForm from "./components/Forms";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PageNotFound from "./pages/404";
 import { AuthProvider } from "./components/user/auth/auth";
 import { AuthRoute } from "./components/AuthRoute";
-import MyAccount from "./components/user/MyAccount";
 import { BasicRoute } from "./components/BasicRoute";
 import { ThemeProvider } from "./components/DarkMode";
 import BodyParallax from "./components/BodyParallax";
 import { Modal } from "./components/popups/Modalpop";
-import VerifyOtp from "./components/user/VerifyOtp";
+
+// Non-home routes are split into their own chunks so the homepage entry
+// bundle does not ship auth, datepicker, slick carousel or masonry code.
+const Login = lazy(() => import("./components/user/Login"));
+const Signup = lazy(() => import("./components/user/Signup"));
+const VerifyOtp = lazy(() => import("./components/user/VerifyOtp"));
+const MyAccount = lazy(() => import("./components/user/MyAccount"));
+const About = lazy(() => import("./pages/About"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Testimonials = lazy(() => import("./pages/Testimonials"));
+const ContactForm = lazy(() => import("./components/Forms"));
 
 // Add page class to Body
 const usePageClass = () => {
   const location = useLocation();
 
+  // Browser/device classes are stable for the session; add them once instead
+  // of rewriting documentElement classes (and forcing a reflow) per route.
   useEffect(() => {
-    // Extract page name from the current path
-    const pageName = location.pathname.replace("/", "") || "home";
-    const theme = localStorage.getItem("darkMode");
     const parser = new UAParser();
     const browser = parser.getBrowser();
     const device = parser.getDevice();
@@ -40,8 +43,6 @@ const usePageClass = () => {
 
     const classes = [];
 
-    // Set body class
-    document.body.className = `relative page-${pageName} ${theme ? "dark-mode" : ""}`;
     if (browser.name)
       classes.push(
         browser.name
@@ -60,12 +61,24 @@ const usePageClass = () => {
     else classes.push("desktop");
     document.documentElement.classList.add(...classes);
 
-    // Cleanup on unmount
     return () => {
-      document.body.className = "";
       document.documentElement.classList.remove(...classes);
     };
-  }, [location]); // Run when location changes
+  }, []);
+
+  useEffect(() => {
+    // Extract page name from the current path, normalized into a valid class-name slug
+    const pageName =
+      location.pathname.replace(/^\/+|\/+$/g, "").replace(/\//g, "-") ||
+      "home";
+    const theme = localStorage.getItem("darkMode");
+
+    document.body.className = `relative page-${pageName} ${theme ? "dark-mode" : ""}`;
+
+    return () => {
+      document.body.className = "";
+    };
+  }, [location.pathname]); // Only re-run when the page changes
 };
 
 // Scroll to top on page change
@@ -115,7 +128,7 @@ export const SkeletonLoading = () => {
 // Scroll To Top button
 const ScrollToTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [isHover, setHover] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   // Show or hide the button based on scroll position
   const toggleVisibility = () => {
@@ -127,11 +140,11 @@ const ScrollToTopButton = () => {
   };
 
   // Scroll to the top of the page
-  const scrollToTop = (e) => {
-    e.target.blur();
+  const scrollToTop = (event) => {
+    event.currentTarget.blur();
     window.scrollTo({
       top: 0,
-      behavior: "smooth", // Smooth scroll behavior
+      behavior: reducedMotion ? "auto" : "smooth",
     });
   };
 
@@ -145,29 +158,19 @@ const ScrollToTopButton = () => {
     };
   }, []);
 
-  // React-Spring animation for fading the button
+  // React-Spring animation for sliding the button into view
   const buttonAnimation = useSpring({
-    //display: isVisible ? 'block' : 'none',
-    transform: isVisible ? "translateX(0%)" : "translateX(120%)", // Add slight slide effect
-    backgroundImage: isHover
-      ? "linear-gradient(-90deg, rgb(2, 132, 199), rgb(14, 165, 233))"
-      : "linear-gradient(90deg, rgb(37, 99, 235), rgb(59, 130, 246))",
-    config: { tension: 300, friction: 30 },
+    transform: isVisible ? "translateX(0%)" : "translateX(220%)",
+    config: snappy,
+    immediate: reducedMotion,
   });
 
   return (
     <animated.button
-      className={
-        "scrollToTop fixed bottom-20 right-0 w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-500 text-[#e0eefe] uppercase font-bold border-0 shadow-lg pointer rounded-l-full text-sm z-20"
-      }
+      className="scrollToTop"
       aria-label={"Scroll to top button"}
       onClick={scrollToTop}
-      style={{
-        ...buttonAnimation,
-        transition: elastic,
-      }}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+      style={{ ...buttonAnimation, transition: elastic }}
     >
       <FontAwesomeIcon icon={faArrowUp}></FontAwesomeIcon>
     </animated.button>
@@ -214,7 +217,8 @@ function App() {
         <Header />
         <PageWrapper />
         <ScrollToTopButton />
-        <Routes>
+        <Suspense fallback={<SkeletonLoading />}>
+          <Routes>
           <Route
             path="/user/login"
             element={
@@ -284,7 +288,8 @@ function App() {
             }
           />
           <Route path="*" element={<PageNotFound />} />
-        </Routes>
+          </Routes>
+        </Suspense>
         <footer id="footer">
           <Footer />
         </footer>
