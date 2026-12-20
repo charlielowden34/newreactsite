@@ -1,11 +1,11 @@
 {
   "files": {
     "main.css": "/newreactsite/static/css/main.099094bb.css",
-    "main.js": "/newreactsite/static/js/main.8015ebf3.js",
-    "static/js/429.07c7c43d.chunk.js": "/newreactsite/static/js/429.07c7c43d.chunk.js",
-    "static/js/458.b85b213e.chunk.js": "/newreactsite/static/js/458.b85b213e.chunk.js",
-    "static/js/966.588b02dc.chunk.js": "/newreactsite/static/js/966.588b02dc.chunk.js",
-    "static/js/263.0692559c.chunk.js": "/newreactsite/static/js/263.0692559c.chunk.js",
+    "main.js": "/newreactsite/static/js/main.f77bd02f.js",
+    "static/js/429.8c2250f7.chunk.js": "/newreactsite/static/js/429.8c2250f7.chunk.js",
+    "static/js/458.2e3d1c77.chunk.js": "/newreactsite/static/js/458.2e3d1c77.chunk.js",
+    "static/js/966.42575c12.chunk.js": "/newreactsite/static/js/966.42575c12.chunk.js",
+    "static/js/263.54bbe575.chunk.js": "/newreactsite/static/js/263.54bbe575.chunk.js",
     "static/js/323.db6232dd.chunk.js": "/newreactsite/static/js/323.db6232dd.chunk.js",
     "static/js/567.548648d7.chunk.js": "/newreactsite/static/js/567.548648d7.chunk.js",
     "static/css/587.9c6143e7.chunk.css": "/newreactsite/static/css/587.9c6143e7.chunk.css",
@@ -31,6 +31,6 @@
   },
   "entrypoints": [
     "static/css/main.099094bb.css",
-    "static/js/main.8015ebf3.js"
+    "static/js/main.f77bd02f.js"
   ]
 }
