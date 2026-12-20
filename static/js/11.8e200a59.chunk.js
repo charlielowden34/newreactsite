@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunknewreactsite=self.webpackChunknewreactsite||[]).push([[11],{5011:(e,s,t)=>{t.r(s),t.d(s,{default:()=>d});var n=t(9242),r=(t(969),t(2562),t(3027),t(1868)),c=t(602),l=t(4414);const a=[r.A,c.A],d=e=>{let{children:s,...t}=e;return(0,l.jsx)(n.A,{mode:"lg-fade",speed:500,plugins:a,...t,children:s})}}}]);
